@@ -1,0 +1,839 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+
+\newcommand{\stmtname}{}
+\newcommand{\stmtnote}{}
+\newtheoremstyle{namedit}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{0.5em}{\stmtname\ifx\stmtnote\empty\else\ \textnormal{(\stmtnote)}\fi}
+\theoremstyle{namedit}
+\newtheorem*{namedstmtinner}{\stmtname}
+\newenvironment{namedstmt}[2][]{\renewcommand{\stmtname}{#2}\def\stmtnote{#1}\begin{namedstmtinner}}{\end{namedstmtinner}}
+
+\emergencystretch=3em
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\title[Topological Monoids and Semirings on a Closed Interval]{Topological Monoid and Semiring Structures on a Closed Interval}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 22A15, 16Y60; Secondary 20M14, 54H13, 55P15}
+\keywords{Topological monoids, topological semirings, $I$-semigroups, continuous triangular norms, ordinal sums, compact-open moduli spaces, strong deformation retractions, orbit closures}
+
+\begin{document}
+
+\begin{abstract}
+We classify the topological monoid and topological semiring structures on a non-degenerate closed real interval $[a, b]$, determine the global homotopy types and metric geometry of their unquotiented compact-open moduli spaces, and compute the isomorphism-orbit closures and regime stratifications of these spaces. Every topological monoid unit on $[a, b]$ is unconditionally an endpoint, reducing normalized monoids to $[0, 1]$ with unit $0$. When $1$ is absorbing, automatic commutativity, bi-monotonicity, and the ordinal-sum decomposition into closed idempotent sets and strict or nilpotent Archimedean gaps yield $2^{\aleph_0}$ homeomorphism classes; for general commutative monoids with unit $0$, there is a unique absorbing element $z \in (0, 1]$ with an ordinal-sum core $[0, z]$, the unit group is either $\{0\}$ or $\{0, 1\}$, the involutive locus $1 \ast 1 = 0$ coincides up to homeomorphism with signed continuous triangular norms on $[-1, 1]$, and non-commutative interval monoids without absorbing elements occur. For topological semirings on $[a, b]$ with absorbing additive zero, the constants $(0_S, 1_S)$ occupy opposite endpoints, multiplication is automatically commutative, and normalized semirings on $[0, 1]$ are in bijection with three-zone invariants $(z, e, \theta, M)$ consisting of thresholds $0 < z \le e \le 1$, a continuous antitone bridge $\theta : [0, z] \to [z, 1]$ with $\theta(0) = 1$ and $\theta(z) = z$, and a continuous triangular norm $M$ on $[0, z]$, partitioning the space into four non-empty regimes including two non-idempotent regimes with $e < 1$. Both unquotiented monoid and semiring moduli spaces are closed, embed the Hilbert cube, and have the homotopy type of the two-point space via explicit non-expansive strong deformation retractions on each endpoint component. Finally, we derive the exact uniform distance $(2^{\sigma/2} - 1)/(2^{\sigma/2} + 1)$ of power-deformed addition from $\max$, establish dense orbit closures and a four-regime diamond closure poset, and analyze all four endpoint sectors of non-absorbing topological bi-monoid semirings.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+
+\subsection{Problem Statement and Main Results}
+
+Let $[a, b] \subset \mathbb{R}$ ($a < b$) be a non-degenerate compact real interval. Identifying $[0, \infty]$ with $[0, 1]$ via an order-preserving homeomorphism such as $x \mapsto x/(1 + x)$ (with $\infty \mapsto 1$), one obtains two basic topological commutative monoid structures on $[0, 1]$ with identity $0$ and absorbing element $1$: the transported addition of $[0, \infty]$ and the tropical upper-semilattice operation $(x, y) \mapsto \max(x, y)$. Moreover, the one-parameter family of power-deformed additions $(x, y) \mapsto (x^{1/\sigma} + y^{1/\sigma})^\sigma$ on $[0, \infty]$ ($\sigma > 0$) consists of pairwise isomorphic copies of $([0, \infty], +, 0)$ that degenerate to $\max$ as $\sigma \to 0^+$. By contrast, standard multiplication on $(0, \infty)$ fails to extend continuously to $[0, \infty] \times [0, \infty]$ because $0 \cdot \infty$ is indeterminate, although its restriction to $[0, 1]$ defines a topological commutative monoid with identity $1$ and absorbing element $0$ that distributes over $\max$.
+
+Motivated by these examples, Tim Campion \cite{Cam22} (asked July 14, 2022, edited July 15, 2022) posed four interconnected questions on the space of topological commutative monoid and topological commutative semiring structures on a closed interval (together with their non-commutative counterparts):
+
+\begin{itemize}[leftmargin=1.6em]
+\item \textbf{(Q1) Monoid classification.} Classify all topological (commutative) monoid structures on a closed interval up to topological isomorphism.
+\item \textbf{(Q2) Monoid moduli homotopy type.} Determine the homotopy type of the unquotiented space of topological (commutative) monoid structures on $[a, b]$ in the compact-open topology, taking as a point a continuous multiplication map $[a, b] \times [a, b] \to [a, b]$ that admits a unit.
+\item \textbf{(Q3) Semiring classification.} Classify all topological (commutative) semiring structures on a closed interval up to topological isomorphism, where a semiring is a pair of topological monoid structures $(+, 0_S)$ and $(\cdot, 1_S)$ with $+$ commutative, $\cdot$ distributing over $+$ on both sides, and $0_S$ absorbing for $\cdot$, as well as the relaxed non-absorbing bi-monoid variant omitting $0_S \cdot x = x \cdot 0_S = 0_S$.
+\item \textbf{(Q4) Semiring moduli homotopy type and orbit degenerations.} Determine the homotopy type of the unquotiented space of topological (commutative) semiring structures on $[a, b]$, and clarify the closure relations among topological isomorphism orbits inside both the monoid and semiring moduli spaces.
+\end{itemize}
+
+In the sole comments on \cite{Cam22}, Benjamin Steinberg pointed to the monograph of Hofmann and Mostert \cite{HM66} and classical compact-semigroup structure theory for (Q1), while Taras Banakh noted the classification of continuous cancellative and band semigroups on $\mathbb{R}$ by Kobayashi, Nakasuji, Takahasi, and Tsukada \cite{KNTT15}. Neither the semiring classification (Q3) (especially beyond additively idempotent semirings and without assuming multiplicative commutativity), nor the homotopy-type questions (Q2) and (Q4), nor the global orbit-closure and regime-stratification geometry had been resolved in unified form.
+
+In this paper we give a complete, self-contained, and formally verified treatment resolving (Q1)--(Q4) together with their non-commutative extensions. Throughout, $\mathcal{O}([a, b]) = C([a, b] \times [a, b], [a, b])$ denotes the space of continuous binary operations on $[a, b]$ endowed with the compact-open topology, which coincides by compactness of $[a, b] \times [a, b]$ with the uniform metric topology
+
+\[
+d(m_1, m_2) = \sup_{x, y \in [a, b]} |m_1(x, y) - m_2(x, y)|,
+\]
+while the product space $\mathcal{O}([a, b]) \times \mathcal{O}([a, b])$ carries the product topology induced by the metric $d((+_1, \cdot_1), \allowbreak (+_2, \cdot_2)) = \max(d(+_1, +_2), d(\cdot_1, \cdot_2))$. A pair $(+, \cdot)$ is called a \emph{topological semiring} with constants $(0_S, 1_S)$ if $(+, 0_S)$ is a commutative monoid, $(\cdot, 1_S)$ is a (not necessarily commutative) monoid, $\cdot$ distributes over $+$ on both sides, and $0_S \cdot x = x \cdot 0_S = 0_S$ for all $x$; omitting the last absorption axiom yields a \emph{topological bi-monoid semiring}. An \emph{$I$-semigroup} is a continuous monoid operation $m$ on $[0, 1]$ with two-sided unit $0$ and two-sided absorbing element $1$ (no commutativity assumed); reversing orientation yields the space $\mathcal{T}$ of continuous \emph{triangular norms} ($t$-norms, unit $1$ and absorbing element $0$). Our main theorems are as follows.
+
+
+\begin{namedstmt}[{Peripherality, $I$-semigroups, and general interval monoids; Sections~2 and 3}]{Theorem 1.1}
+Let $a < b$. Every topological monoid $([a, b], m, u)$ has a unique identity $u$, and unconditionally $u \in \{a, b\}$; in particular $[a, b]$ carries neither a topological group structure nor a topological ring structure, and multiplication on $(0, \infty)$ has no continuous extension to $[0, \infty]^2$. After affine normalization to $([0, 1], m, 0)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Every $m \in \mathcal{I}$ is automatically commutative and non-decreasing in each argument with $m(x, y) \ge \max(x, y)$. Its idempotent set $E(m) = \{r \in [0, 1] : m(r, r) = r\}$ is closed with $0, 1 \in E(m)$; whenever $e \in E(m)$ lies between $x$ and $y$ one has $m(x, y) = \max(x, y)$; and on the closure $[\alpha, \beta]$ of each connected component $(\alpha, \beta)$ of $[0, 1] \setminus E(m)$, $m$ is conjugate via a strictly increasing homeomorphism either to the strict Archimedean model $u +_{\mathrm{std}} v = 1 - (1 - u)(1 - v)$ (itself conjugate to $([0, \infty], +, 0)$) or to the nilpotent Archimedean model $u +_{\mathrm{nil}} v = \min(1, u + v)$. Conversely, every closed $E \subseteq [0, 1]$ with $0, 1 \in E$ and every Boolean strict/nilpotent gap labeling is realized in $\mathcal{I}$. Two operations in $\mathcal{I}$ are topologically isomorphic if and only if an orientation-preserving homeomorphism of $[0, 1]$ matches their idempotent sets and gap types; in particular $\max$, $+_{\mathrm{std}}$, and $+_{\mathrm{nil}}$ are pairwise non-isomorphic and $\mathcal{I}$ contains $2^{\aleph_0}$ isomorphism classes.
+\item Every commutative monoid $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ possesses a unique absorbing element $z \in (0, 1]$, restricts on $[0, z]$ to an $I$-semigroup, and has group of units either $\{0\}$ or $\{0, 1\}$. Its opposite endpoint satisfies $m(1, 1) = 0$ if and only if $m$ is topologically conjugate to a $\mathbb{Z}/2$-signed $t$-norm $s_T(x, y) = \mathrm{sgn}(xy)\, T(|x|, |y|)$ on $[-1, 1]$ for some $T \in \mathcal{T}$, with $s_{T_1} \cong s_{T_2}$ if and only if $T_1 \cong T_2$. Non-involution commutative extensions with $0 < z < 1$ exist both with $0 < m(1, 1) < z$ and as idempotent bands with $m(1, 1) = 1$. In the non-commutative class $\mathcal{M}_0([0, 1])$, there exist explicit monoids that are non-commutative and admit no two-sided absorbing element.
+\end{enumerate}
+\end{namedstmt}
+
+
+\begin{namedstmt}[{Automatic commutativity and three-zone classification of topological semirings; Section~4}]{Theorem 1.2}
+Let $a < b$. For every topological semiring $([a, b], +, \cdot, 0_S, 1_S)$ (with no multiplicative commutativity assumed), the constants are antipodal, $(0_S, 1_S) \in \{(a, b), (b, a)\}$, and multiplication is automatically commutative, so $\mathcal{S}([a, b]) = \mathcal{S}^{\mathrm{comm}}([a, b])$. On $[0, \infty]$, neither $(+_\sigma, \cdot)$ ($\sigma > 0$) nor $(\max, \cdot)$ extends continuously from $[0, \infty)$. On $[0, 1]$ with $(0_S, 1_S) = (0, 1)$, a pair $(+, \cdot)$ lies in $\mathcal{S}_{0, 1}([0, 1])$ if and only if there exists a (necessarily unique) quadruple $D = (z, e, \theta, M)$ consisting of thresholds $0 < z \le e \le 1$, a continuous antitone function $\theta : [0, z] \to [z, 1]$ with $\theta(0) = 1$ and $\theta(z) = z$, and a continuous $t$-norm $M$ on $[0, z]$ with unit $z$ and zero $0$, such that
+\[
+x + y = \begin{cases} \max(x, y), & x, y \le z, \\ \min(y, \theta(x)), & x \le z \le y, \\ \min(x, \theta(y)), & y \le z \le x, \\ \min(e, x, y), & x, y \ge z, \end{cases} \qquad x \cdot y = \begin{cases} M(x, y), & x, y \le z, \\ \min(x, y), & \max(x, y) \ge z. \end{cases}
+\]
+Here $z$ is the unique additive absorbing element, $e = 1 + 1$, every $x \in [0, 1]$ obeys $x + x = \min(e, x)$ and $(x + x) + (x + x) = x + x$, and $+$ is idempotent if and only if $e = 1$. Whenever $\cdot$ has no interior idempotent (in particular for standard multiplication $\cdot_{\mathrm{std}}$ and {\L}ukasiewicz multiplication $\cdot_{\mathrm{Luk}}$), necessarily $z = e = 1$ and $+ = \max$. The threshold inequalities partition $\mathcal{S}_{0, 1}([0, 1])$ into four pairwise disjoint non-empty regimes: Regime I ($z = e = 1$), Regime II ($0 < z < e = 1$), Regime III ($0 < z = e < 1$), and Regime IV ($0 < z < e < 1$), and isomorphism classes are classified by strictly increasing homeomorphisms of $[0, 1]$ intertwining $(z, e, \theta, M)$.
+\end{namedstmt}
+
+
+\begin{namedstmt}[{Homotopy type and geometry of monoid and semiring moduli spaces; Section~5}]{Theorem 1.3}
+For every $a < b$, the unquotiented spaces $\mathcal{M}([a, b])$, $\mathcal{M}^{\mathrm{comm}}([a, b])$, and $\mathcal{S}([a, b]) = \mathcal{S}^{\mathrm{comm}}([a, b])$ are closed subspaces of $\mathcal{O}([a, b])$ and $\mathcal{O}([a, b])^2$, respectively. Each splits into two disjoint closed connected components swapped by a reflection isometry and is homotopy equivalent to the two-point discrete space $S^0 = \{0, 1\}$. More precisely, the endpoint components $\mathcal{M}_a([a, b])$ and $\mathcal{M}_a^{\mathrm{comm}}([a, b])$ admit $1$-Lipschitz strong deformation retractions onto $\{\max\}$ (and $\mathcal{M}_b, \mathcal{M}_b^{\mathrm{comm}}$ onto $\{\min\}$), restricting on $[0, 1]$ to $\mathcal{I}$ and to the commutative band locus; likewise $\mathcal{S}_{a, b}([a, b])$ admits a $1$-Lipschitz strong deformation retraction onto $\{(\max, \min)\}$ (and $\mathcal{S}_{b, a}$ onto $\{(\min, \max)\}$), restricting on $[0, 1]$ to $\mathcal{R}_{\mathrm{I}}$, $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$, $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}$, and $\{(+, \min) \in \mathcal{S}_{0, 1}\}$. Neither $\mathcal{M}([0, 1])$ nor $\mathcal{I}$ is pointwise convex, and both $\mathcal{I}$ and $\mathcal{R}_{\mathrm{I}}$ admit topological embeddings of the Hilbert cube $[0, 1]^{\mathbb{N}}$ with exact uniform distance $\sup_{k \ge 0} |t_k - t'_k|/2^{k+2}$.
+\end{namedstmt}
+
+
+\begin{namedstmt}[{Power-addition distance and monoid orbit closures; Section~6}]{Theorem 1.4}
+For every $\sigma > 0$, let $+_\sigma \in \mathrm{Orb}(+_{\mathrm{std}})$ denote the transport of $(x^{1/\sigma} + y^{1/\sigma})^\sigma$ along $x \mapsto x/(1 + x)$. Then
+\[
+d(+_\sigma, \max) = \frac{2^{\sigma/2} - 1}{2^{\sigma/2} + 1} = \tanh\left(\frac{\sigma \ln 2}{4}\right),
+\]
+so $+_\sigma \to \max$ uniformly as $\sigma \to 0^+$. The absorbing-element map $z : \mathcal{M}_0^{\mathrm{comm}}([0, 1]) \to [0, 1]$ is continuous. Inside $\mathcal{I}$, the isomorphism orbits of $+_{\mathrm{std}}$ and $+_{\mathrm{nil}}$ are each globally dense, $\overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})} = \mathcal{I}$, and an orbit $\mathrm{Orb}(m)$ ($m \in \mathcal{I}$) is closed if and only if $m = \max$. The involution locus $\mathcal{M}_0^{\mathrm{inv}}([0, 1]) = \{m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1]) : m(1, 1) = 0\}$ is closed, lies at exact uniform distance $d(m_1, m_2) = 1$ from every $m_2 \in \mathcal{I}$, contains three pairwise non-isomorphic signed models $s_{\mathrm{std}}, s_{\mathrm{Luk}}, s_{\mathrm{min}}$ satisfying $\overline{\mathrm{Orb}(s_{\mathrm{std}})} = \overline{\mathrm{Orb}(s_{\mathrm{Luk}})} = \mathcal{M}_0^{\mathrm{inv}}([0, 1])$, and has the property that every orbit closure in $\mathcal{M}_0^{\mathrm{inv}}([0, 1])$ meets $\mathrm{Orb}(s_{\mathrm{min}})$ while $\mathrm{Orb}(m)$ is closed if and only if $m \in \mathrm{Orb}(s_{\mathrm{min}})$.
+\end{namedstmt}
+
+
+\begin{namedstmt}[{Four-regime diamond stratification of $\mathcal{S}_{0, 1}([0, 1])$; Section~6}]{Theorem 1.5}
+On $\mathcal{S}_{0, 1}([0, 1])$, the threshold map $(+, \cdot) \mapsto (z, e)$ is continuous, the four regimes satisfy the diamond closure relations
+\[
+\overline{\mathcal{R}_{\mathrm{I}}} = \mathcal{R}_{\mathrm{I}} = \overline{\mathrm{Orb}(\max, \cdot_{\mathrm{std}})} = \overline{\mathrm{Orb}(\max, \cdot_{\mathrm{Luk}})}, \qquad \overline{\mathcal{R}_{\mathrm{II}}} = \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}},
+\]
+\[
+\overline{\mathcal{R}_{\mathrm{III}}} = \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}, \qquad \overline{\mathcal{R}_{\mathrm{IV}}} = \mathcal{S}_{0, 1}([0, 1]),
+\]
+with $\mathcal{R}_{\mathrm{IV}}$ relatively open in $\mathcal{S}_{0, 1}([0, 1])$, every $p \in \mathcal{S}_{0, 1}([0, 1])$ obeys $(\max, \min) \in \overline{\mathrm{Orb}(p)}$, and $\mathrm{Orb}(p)$ is closed if and only if $p = (\max, \min)$.
+\end{namedstmt}
+
+
+\begin{namedstmt}[{Non-absorbing topological bi-monoid semirings; Section~7}]{Theorem 1.6}
+For every $a < b$, the space $\mathcal{B}([a, b])$ of non-absorbing topological bi-monoid semirings is closed and decomposes into four pairwise disjoint closed non-empty sectors $\mathcal{B}_{a, a}, \mathcal{B}_{a, b}, \mathcal{B}_{b, a}, \mathcal{B}_{b, b}$ (including the tropical model $(\max, +_{\mathrm{std}}) \in \mathcal{B}_{0, 0}([0, 1])$). Automatic commutativity of multiplication fails in all four sectors: every sector contains an explicit pair with non-commutative multiplication. In the coincident-endpoint sectors $\mathcal{B}_{a, a}$ and $\mathcal{B}_{b, b}$, addition is automatically idempotent, and $\mathcal{B}_{a, a}$ and $\mathcal{B}_{b, b}$ admit $1$-Lipschitz strong deformation retractions onto $\{(\max, \max)\}$ and $\{(\min, \min)\}$, respectively.
+\end{namedstmt}
+
+
+\subsection{Relation to Prior Work and Scope}
+
+The structure theory of compact semigroups on an interval is a classical chapter of topological algebra initiated by Wallace \cite{Wal55}, Faucett \cite{Fau55}, and Mostert and Shields \cite{MS57}; see the monograph of Hofmann and Mostert \cite{HM66} for a comprehensive synthesis. The representation of strictly cancellative continuous operations on an interval goes back to Acz\'el \cite{Acz48}, Faucett \cite{Fau55} characterized $I$-semigroups without interior idempotents or nilpotents, and Mostert and Shields \cite[Theorem B]{MS57} proved the complete ordinal-sum theorem for $I$-semigroups. In the parallel literature on associative functions and fuzzy logic, Ling \cite{Lin65}, Klement, Mesiar, and Pap \cite{KMP00}, and Jenei \cite{Jen02} developed the ordinal-sum theory of continuous $t$-norms and their additive generators. Extensions beyond $I$-semigroups were studied by Clifford \cite{Cli58} for connected ordered semigroups with idempotent endpoints, by Cohen and Wade \cite{CW58} for clans (compact connected monoids) with zero on an interval, including the involution classification and non-commutative affine-like clans (see also Hofmann and Mostert \cite[Chapter B]{HM66}), and by Kobayashi, Nakasuji, Takahasi, and Tsukada \cite{KNTT15} for continuous cancellative and band semigroups on the open line $\mathbb{R}$.
+
+On the semiring side, Selden \cite{Sel64} analyzed compact topological semirings with topological-semilattice and $I$-semigroup structure, while Pearson \cite{Pea66,Pea68} investigated compact topological semirings embedded in $\mathbb{R}$ with ordinary or specialized multiplication (allowing interior zero and unit when $0_S$ is not constrained to sit in a prescribed order or when neither operation has a two-sided identity). Karvellas \cite{Kar74} studied compact additively and multiplicatively idempotent semirings and recorded, as Example~1 on p.~196, an additively idempotent interval semiring belonging to what we call Regime II (with $M = \min$ on $[0, z]$).
+
+To distinguish known ingredients from the new synthesis and results established here: Theorem~1.1 incorporates self-contained proofs of the classical Faucett--Mostert--Shields ordinal-sum theorem \cite{Fau55,MS57}, the Wallace minimal-ideal point for commutative interval monoids \cite{Wal55}, and the Cohen--Wade involution classification \cite{CW58}, avoiding any appeal to external cohomology or transformation-group machinery by using elementary connectivity arguments on $[a, b]$ and a direct dyadic-root construction on Archimedean gaps. Theorem~1.2 supplies a self-contained necessary and sufficient classification of \emph{all} unital topological semirings on $[a, b]$ with absorbing zero, proving unconditional antipodal placement of $(0_S, 1_S)$ and automatic multiplicative commutativity and uncovering the exact three-zone invariant $(z, e, \theta, M)$ across both the idempotent regimes (I and II, extending Karvellas \cite{Kar74} to arbitrary lower $t$-norms $M$) and the two non-idempotent regimes (III and IV, where $e = 1 + 1 < 1$ and arbitrary continuous antitone bridges $\theta$ interact with the ceiling $e$). Theorems~1.3, 1.4, 1.5, and 1.6 resolve Campion's moduli and degeneration questions \cite{Cam22} directly: the global $1$-Lipschitz upper-interval rescaling retractions on $\mathcal{M}_a$, $\mathcal{M}_a^{\mathrm{comm}}$, $\mathcal{S}_{a, b}$, and $\mathcal{B}_{a, a}$ (working without commutativity or monotonicity assumptions on $\mathcal{M}_a$ and $\mathcal{B}_{a, a}$), the exact Hilbert-cube embeddings, the closed-form distance $(2^{\sigma/2} - 1)/(2^{\sigma/2} + 1)$ for power addition, the global orbit-closure densities $\overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})} = \mathcal{I}$ and $\overline{\mathrm{Orb}(s_{\mathrm{std}})} = \overline{\mathrm{Orb}(s_{\mathrm{Luk}})} = \mathcal{M}_0^{\mathrm{inv}}$, the four-regime diamond stratification of $\mathcal{S}_{0, 1}([0, 1])$, and the four-sector non-commutative witnesses for $\mathcal{B}([a, b])$.
+
+Two scope boundaries merit explicit note. First, for a commutative monoid $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ with interior absorbing element $0 < z < 1$ and $m(1, 1) \neq 0$, Theorem~1.1 determines the $I$-semigroup core $[0, z]$ and the trivial unit group $\{0\}$ and exhibits two qualitatively distinct families on $(z, 1]$ (asymmetric real multiplication with $0 < m(1, 1) < z$ and a non-monotone folded-min band with $m(1, 1) = 1$), whereas arbitrary Rees-quotient and spiral-free ideal extensions of $(z, 1]$ over $[0, z]$ (compare Clifford \cite{Cli58} and Cohen and Wade \cite{CW58}) are not enumerated by a single normal form here; likewise non-commutative clans on $[0, 1]$ are treated via explicit structural witnesses and global moduli contractibility rather than a complete conjugacy list. Second, in the non-absorbing bi-monoid setting $\mathcal{B}([a, b])$ of Theorem~1.6, we prove $1$-Lipschitz contractibility of the two coincident-endpoint sectors $\mathcal{B}_{a, a}$ and $\mathcal{B}_{b, b}$ and non-emptiness, closedness, and failure of multiplicative commutativity in all four sectors, while leaving the homotopy types of the cross-sectors $\mathcal{B}_{a, b}$ and $\mathcal{B}_{b, a}$ open.
+
+
+\subsection{Notation and Organization}
+
+For homeomorphic transport of $m \in \mathcal{O}([a_1, b_1])$ along a homeomorphism $\varphi : [a_1, b_1] \to [a_2, b_2]$, we write $(\varphi_\ast m)(x, y) = \varphi(m(\varphi^{-1}(x), \varphi^{-1}(y)))$. For $a < b$, let $\alpha_{a, b} : [a, b] \to [0, 1]$ be the affine order-isomorphism $\alpha_{a, b}(x) = (x - a)/(b - a)$ and $\rho_{a, b} : [a, b] \to [a, b]$ the order-reversing involution $\rho_{a, b}(x) = a + b - x$ (writing $\rho = \rho_{0, 1}(x) = 1 - x$). On $[0, 1]$, the four canonical Archimedean operations are
+
+\[
+x +_{\mathrm{std}} y = 1 - (1 - x)(1 - y), \qquad x +_{\mathrm{nil}} y = \min(1, x + y),
+\]
+\[
+x \cdot_{\mathrm{std}} y = xy, \qquad x \cdot_{\mathrm{Luk}} y = \max(0, x + y - 1),
+\]
+so that $\rho_\ast(+_{\mathrm{std}}) = \cdot_{\mathrm{std}}$, $\rho_\ast(+_{\mathrm{nil}}) = \cdot_{\mathrm{Luk}}$, and $\rho_\ast(\max) = \min$. For $m_0 \in \mathcal{M}_0([0, 1])$ we write $\mathrm{Orb}(m_0) = \{\varphi_\ast m_0 : \varphi \in \mathrm{Homeo}([0, 1]),\, \varphi(0) = 0\}$, and for $p_0 = (+_0, \cdot_0) \in \mathcal{S}_{0, 1}([0, 1])$ we write $\mathrm{Orb}(p_0) = \{(\varphi_\ast +_0, \varphi_\ast \cdot_0) : \varphi \in \mathrm{Homeo}([0, 1]),\, \varphi(0) = 0\}$; note that any $\varphi \in \mathrm{Homeo}([0, 1])$ is strictly monotone, so $\varphi(0) = 0$ automatically forces $\varphi(1) = 1$ and strict monotonicity of $\varphi$.
+
+Section~2 establishes unit peripherality and the compactification no-go results. Section~3 proves the $I$-semigroup ordinal-sum classification, the continuum lower bound, the involution signed-$t$-norm theorem, and the exotic monoid witnesses. Section~4 proves antipodal rigidity, automatic multiplicative commutativity, and the three-zone classification of topological semirings. Section~5 constructs the $1$-Lipschitz strong deformation retractions and Hilbert-cube embeddings. Section~6 derives the exact power-addition distance, monoid orbit closures, and the four-regime semiring diamond. Section~7 treats non-absorbing bi-monoid semirings, and Section~8 summarizes the machine-checked formalization.
+
+
+\section{Peripherality of Units, Compactification of \texorpdfstring{$[0, \infty]$}{[0, infinity]}, and No-Go Theorems}
+
+Our first theorem shows that every topological monoid unit on $[a, b]$ is an endpoint, without assuming commutativity or an absorbing element. While peripherality of units holds on general compact manifolds with boundary by cohomological methods (Mostert and Shields \cite{MS57}), on a compact interval it admits a completely elementary proof using only the intermediate value theorem and preservation of boundary points under self-homeomorphisms.
+
+
+\begin{namedstmt}[{Unconditional endpoint peripherality}]{Theorem 2.1}
+Let $a < b$, and let $m \in \mathcal{O}([a, b])$ be a topological monoid with two-sided identity $u \in [a, b]$. Then $u$ is unique and $u \in \{a, b\}$.
+\end{namedstmt}
+
+\begin{proof}
+Uniqueness is immediate: if $v$ is also a two-sided identity, then $v = m(v, u) = u$. Suppose for contradiction that $a < u < b$. Define $L_x(y) = m(x, y)$ and $R_y(x) = m(x, y)$.
+
+First, let $G = \{x \in [a, b] : \exists y \in [a, b],\, m(x, y) = m(y, x) = u\}$ be the group of two-sided units. For every $g \in G$ with two-sided inverse $g^{-1}$, associativity makes both $L_g$ and $R_g$ self-homeomorphisms of $[a, b]$ (with inverses $L_{g^{-1}}$ and $R_{g^{-1}}$), each strictly monotone and mapping $\{a, b\}$ bijectively onto $\{a, b\}$. Since $m(u, a) = m(a, u) = a < u < b = m(u, b) = m(b, u)$, continuity of $m$ yields $\delta > 0$ such that whenever $x \in [a, b]$ satisfies $|x - u| < \delta$, both $m(x, a) < u < m(x, b)$ and $m(a, x) < u < m(b, x)$ hold. By the intermediate value theorem, there exist $y, w \in (a, b)$ with $m(x, y) = u$ and $m(w, x) = u$, and associativity gives $w = m(w, m(x, y)) = m(m(w, x), y) = y$, so $x \in G$. Hence $G$ is open in $[a, b]$: for any $g \in G$ and $x$ sufficiently close to $g$, continuity of $L_{g^{-1}}$ places $m(g^{-1}, x)$ within $\delta$ of $m(g^{-1}, g) = u$, giving $m(g^{-1}, x) \in G$ and thus $x = m(g, m(g^{-1}, x)) \in G$.
+
+Let $G_0$ be the connected component of $u$ in $G$, which is open in $[a, b]$ and contains $u \in (a, b)$. On $G_0$, the quantities $m(g, b) - m(g, a)$ and $m(b, g) - m(a, g)$ take values in $\{b - a, a - b\}$, vary continuously, and equal $b - a > 0$ at $g = u$; thus $m(g, a) = m(a, g) = a$ and $m(g, b) = m(b, g) = b$ for all $g \in G_0$. In particular $a \notin G_0$ (else $u = m(a, a^{-1}) = a$, because $L_a$ fixing $a$ implies $L_{a^{-1}}(a) = a$, contradicting $a < u$) and similarly $b \notin G_0$. Set $c = \inf G_0 \in [a, u)$. Because $G_0$ is connected and $G$ is open, $c \notin G$. Choose a sequence $g_n \in G_0$ with $g_n \to c$; passing to the limit in $m(g_n, a) = m(a, g_n) = a$ and $m(g_n, b) = m(b, g_n) = b$ yields $m(c, a) = m(a, c) = a < u < b = m(c, b) = m(b, c)$. Two applications of the intermediate value theorem produce $y, w \in (a, b)$ with $m(c, y) = u$ and $m(w, c) = u$, whence $w = m(w, m(c, y)) = m(m(w, c), y) = y$ and $c \in G$, a contradiction. Consequently $u \in \{a, b\}$.
+\end{proof}
+
+
+\begin{namedstmt}[{Normalizing homeomorphisms and extended non-negative reals}]{Proposition 2.2}
+For every $a < b$, the affine map $\alpha_{a, b}(x) = (x - a)/(b - a)$ is a strictly increasing homeomorphism $[a, b] \to [0, 1]$ with $\alpha_{a, b}(a) = 0$ and $\alpha_{a, b}(b) = 1$, and
+\[
+h(x) = \begin{cases} x/(1 + x), & x \in [0, \infty), \\ 1, & x = \infty, \end{cases}
+\]
+is a strictly increasing homeomorphism $[0, \infty] \to [0, 1]$ with $h(0) = 0$, $h(\infty) = 1$, and inverse $h^{-1}(u) = u/(1 - u)$ for $u \in [0, 1)$, $h^{-1}(1) = \infty$.
+\end{namedstmt}
+
+\begin{proof}
+The inverse of $\alpha_{a, b}$ is the continuous strictly increasing map $t \mapsto a + (b - a)t$. For $h$, if $0 \le x < y < \infty$ then $h(y) - h(x) = (y - x)/((1 + x)(1 + y)) > 0$, while $h(x) < 1 = h(\infty)$ for all $x \in [0, \infty)$; for $u \in [0, 1)$, $x = u/(1 - u) \ge 0$ satisfies $x/(1 + x) = u$, so $h$ is a strictly increasing bijection between the linearly ordered spaces $[0, \infty]$ and $[0, 1]$ equipped with their order topologies, and therefore a homeomorphism.
+\end{proof}
+
+
+\begin{namedstmt}[{Multiplicative, group, and ring obstructions}]{Proposition 2.3}
+Let $a < b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item There is no continuous map $m : [0, \infty] \times [0, \infty] \to [0, \infty]$ satisfying $m(x, y) = xy$ for all real $x, y > 0$.
+\item There is no topological monoid $([a, b], m, u)$ in which every element has a two-sided inverse (no topological group structure on $[a, b]$).
+\item There is no topological bi-monoid semiring $([a, b], +, \cdot, 0_S, 1_S)$ in which every element has an additive inverse (no topological ring structure on $[a, b]$).
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), suppose such a continuous $m$ exists. For every integer $n \ge 1$, take $x_n = 1/n > 0$ and $y_n = n > 0$: as $n \to \infty$, $(x_n, y_n) \to (0, \infty)$ with $m(x_n, y_n) = 1$, forcing $m(0, \infty) = 1$; taking instead $x'_n = 2/n > 0$ and $y_n = n > 0$ gives $(x'_n, y_n) \to (0, \infty)$ with $m(x'_n, y_n) = 2$, forcing $m(0, \infty) = 2$, a contradiction.
+
+For (2), suppose $([a, b], m, u)$ is a topological monoid in which every element admits a two-sided inverse. Choose $c = (a + b)/2 \in (a, b)$ with inverse $c^{-1}$; then $L_c : [a, b] \to [a, b]$ is a homeomorphism with inverse $L_{c^{-1}}$, so $L_c$ maps $\{a, b\}$ onto $\{a, b\}$. On the other hand, $u \in \{a, b\}$ by Theorem~2.1, yet $L_c(u) = m(c, u) = c \in (a, b)$, contradicting $L_c(\{a, b\}) = \{a, b\}$. Finally, (3) follows immediately from (2) applied to the additive monoid $([a, b], +, 0_S)$.
+\end{proof}
+
+
+\section{Classification of \texorpdfstring{$I$}{I}-Semigroups and General Interval Monoids}
+
+
+\subsection{The Ordinal-Sum Theorem for \texorpdfstring{$I$}{I}-Semigroups}
+
+Recall that $\mathcal{I}$ consists of all $m \in \mathcal{O}([0, 1])$ forming a monoid with unit $0$ and absorbing element $1$, with no commutativity or monotonicity assumed in the definition. For readability we write $xy = m(x, y)$ and $x^n$ for the $n$-th iterate ($x^0 = 0$, $x^{n+1} = x^n x$). We now give a complete elementary proof of the Faucett--Mostert--Shields classification \cite{Fau55,MS57}, together with Ling's realization theorem \cite{Lin65}.
+
+
+\begin{namedstmt}[{Order absorption, idempotent separators, and bi-monotonicity}]{Lemma 3.1}
+Let $m \in \mathcal{I}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $x \in [0, 1]$, the left and right principal ideals satisfy $m(\{x\} \times [0, 1]) = m([0, 1] \times \{x\}) = [x, 1]$; in particular $m(x, y) \ge \max(x, y)$ for all $x, y \in [0, 1]$.
+\item The idempotent set $E(m) = \{e \in [0, 1] : e^2 = e\}$ is closed with $0, 1 \in E(m)$, and for every $e \in E(m)$ and $x \in [0, e]$ one has $ex = xe = e$. Consequently, if $e \in E(m)$ satisfies $\min(x, y) \le e \le \max(x, y)$, then $m(x, y) = \max(x, y)$.
+\item For every $x \in [0, 1]$, the sequence $(x^n)_{n \ge 1}$ is non-decreasing and converges to $\beta(x) = \inf(E(m) \cap [x, 1]) \in E(m)$. If $x \notin E(m)$, then setting $\alpha(x) = \sup(E(m) \cap [0, x]) \in E(m)$ produces a complementary gap $(\alpha(x), \beta(x))$ of $E(m)$ containing $x$, and $[\alpha(x), \beta(x)]$ is closed under $m$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) Fix $x \in [0, 1]$. Set $d = \min\{uxv : u, v \in [0, 1]\}$ (attained by compactness of $[0, 1]^2$); clearly $d \le 0 \cdot x \cdot 0 = x$. If $d = 1$, then $x = 1$ and $uxv = 1$ for all $u, v$. Assume $d < 1$ and define $Q = \{y \in [0, 1] : \exists u, v \in [0, 1],\, uyv = d\}$. Then $Q$ is non-empty ($x \in Q$) and closed (if $y_n \in Q$ with $y_n \to y$ and $u_n y_n v_n = d$, passing to a convergent subsequence of $(u_n, v_n)$ gives $uyv = d$), and $1 \notin Q$ since $u \cdot 1 \cdot v = 1 > d$. Let $r = \max Q \in [x, 1)$ and choose $u, v \in [0, 1]$ with $urv = d$. If $r > d$, choose $r' \in (r, 1)$ sufficiently close to $r$ that $ur'v < r$; because $t \mapsto (ur')t$ is continuous with $(ur')v < r < 1 = (ur') \cdot 1$, the intermediate value theorem yields $w \in (v, 1)$ with $ur'w = r$, and associativity gives $u^2 r' (wv) = u(ur'w)v = urv = d$, placing $r' \in Q$ and contradicting $r' > r = \max Q$. Hence $d = r \ge x$, forcing $d = x$. Thus $uxv \ge x$ for all $u, v, x \in [0, 1]$; setting $u = 0$ (respectively $v = 0$) gives $xv \ge x$ and $ux \ge x$, so $xy \ge \max(x, y)$. Since $L_x(0) = R_x(0) = x$ and $L_x(1) = R_x(1) = 1$, connectivity yields $L_x([0, 1]) = R_x([0, 1]) = [x, 1]$.
+
+(2) Continuity of $x \mapsto x^2$ shows that $E(m)$ is closed, with $0, 1 \in E(m)$. Let $e \in E(m)$ and $t \in [0, e]$. By (1), $e \in [t, 1] = L_t([0, 1]) = R_t([0, 1])$, so there exist $w, w' \in [0, 1]$ with $tw = e$ and $w't = e$. Combining with (1) gives $e \le et \le (et)w = e(tw) = e^2 = e$ and $e \le te \le w'(te) = (w't)e = e^2 = e$, hence $et = te = e$. If $x \le e \le y$, write $y = eu = ve$ by (1) to obtain $xy = (xe)u = eu = y = \max(x, y)$ and $yx = v(ex) = ve = y = \max(x, y)$.
+
+(3) For any $x \in [0, 1]$, (1) yields $x^{n+1} = x^n x \ge x^n$, so $(x^n)_{n \ge 1}$ increases to a limit $b \in [x, 1]$ satisfying $b^2 = \lim_{n \to \infty} x^{2n} = b$, hence $b \in E(m) \cap [x, 1]$. For every $e \in E(m) \cap [x, 1]$, induction shows $x^n \le e$ (if $x^n \le e$, then $x^{n+1} \le x^{n+1} e = x^n(xe) = x^n e = e$ by (1) and (2)), so $b = \beta(x) = \inf(E(m) \cap [x, 1])$. If $x \notin E(m)$, then $\alpha(x) = \sup(E(m) \cap [0, x]) \in E(m)$ obeys $\alpha(x) < x < \beta(x)$ with $(\alpha(x), \beta(x)) \cap E(m) = \emptyset$, and for all $u, v \in [\alpha(x), \beta(x)]$ one has $\alpha(x) \le \max(u, v) \le uv \le (uv)\beta(x) = u(v\beta(x)) = u\beta(x) = \beta(x)$.
+\end{proof}
+
+
+\begin{namedstmt}[{Archimedean dichotomy on a single gap}]{Lemma 3.2}
+Let $m \in \mathcal{I}$ have $E(m) = \{0, 1\}$ (no interior idempotents). Call $m$ nilpotent if there exists $x \in (0, 1)$ with $x^2 = 1$, and strict otherwise.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $m$ is strict, there exists a strictly increasing homeomorphism $\psi : [0, 1] \to [0, 1]$ with $\psi(0) = 0$, $\psi(1) = 1$, and $\psi_\ast(+_{\mathrm{std}}) = m$.
+\item If $m$ is nilpotent, there exists a strictly increasing homeomorphism $\psi : [0, 1] \to [0, 1]$ with $\psi(0) = 0$, $\psi(1) = 1$, and $\psi_\ast(+_{\mathrm{nil}}) = m$.
+\end{enumerate}
+In both cases $m$ is commutative and strictly increasing in each variable wherever the product is strictly less than $1$.
+\end{namedstmt}
+
+\begin{proof}
+We first establish cancellation below $1$: if $x \in [0, 1]$ and $y_1, y_2 \in [0, 1]$ satisfy $xy_1 = xy_2 < 1$, then $y_1 = y_2$. Indeed, assume $y_1 < y_2$; by Lemma~3.1(1), there exists $w \in [0, 1]$ with $y_1 w = y_2$ (and $w > 0$). Then $xy_1 = xy_2 = x(y_1 w) = (xy_1)w$, and by induction $(xy_1) w^n = xy_1$ for all $n \ge 1$. Since $w > 0$ and $E(m) = \{0, 1\}$, Lemma~3.1(3) gives $w^n \to 1$, so passing to the limit yields $xy_1 = (xy_1) \cdot 1 = 1$, contradicting $xy_1 < 1$. Right cancellation ($y_1 x = y_2 x < 1$ implies $y_1 = y_2$) follows symmetrically. As an immediate consequence, for any $x \in [0, 1)$ and $0 \le y_1 < y_2 \le 1$, we have $xy_1 \le xy_2$, with strict inequality $xy_1 < xy_2$ whenever $xy_1 < 1$: for writing $y_2 = y_1 w$, we get $xy_2 = (xy_1)w \ge xy_1$ by Lemma~3.1(1), and equality with $xy_1 < 1$ is ruled out by cancellation. Likewise $y_1 x \le y_2 x$, with strict inequality whenever $y_1 x < 1$. Moreover, every $x \in [0, 1)$ has a unique square root $r \in [0, 1)$ with $r^2 = x$, because $f(r) = r^2$ is continuous with $f(0) = 0$, $f(1) = 1$, and strictly increasing wherever $f(r) < 1$ (if $r_1 < r_2$ and $r_1^2 < 1$, then $r_1^2 < r_1 r_2 \le r_2^2$).
+
+\emph{Case~1: $m$ is strict.} Then $x^2 < 1$ for all $x \in [0, 1)$, which forces $xy < 1$ for all $x, y \in [0, 1)$ (as $xy \le \max(x, y)^2 < 1$). Fix $c_0 = 1/2 \in (0, 1)$, and define $c_k \in (0, 1)$ recursively by taking $c_{k+1} \in (0, 1)$ to be the unique square root of $c_k$ ($c_{k+1}^2 = c_k$). Note $c_{k+1} < c_k$ (since $c_{k+1} < c_{k+1}^2 = c_k$), so $c_k$ decreases to some $c_\infty \in [0, 1)$ obeying $c_\infty^2 = c_\infty$, forcing $c_\infty = 0$ because $E(m) = \{0, 1\}$. For every dyadic rational $q = j / 2^k$ ($j, k \in \mathbb{N}$), set $\gamma(j / 2^k) = c_k^j \in [0, 1)$. This is well defined since $c_{k+1}^{2j} = (c_{k+1}^2)^j = c_k^j$, satisfies $\gamma(q_1 + q_2) = \gamma(q_1)\gamma(q_2)$ for all non-negative dyadic rationals $q_1, q_2$ (as powers of a single $c_k$ commute), and is strictly increasing (if $q_1 < q_2$, write $q_2 = q_1 + q$ with $q > 0$, so $\gamma(q) > 0$ and $\gamma(q_2) = \gamma(q_1)\gamma(q) > \gamma(q_1)$ since $\gamma(q_1) < 1$). Also $\gamma(n) = c_0^n \to 1$ as $n \to \infty$ by Lemma~3.1(3), and $\gamma(2^{-k}) = c_k \to 0$ as $k \to \infty$.
+
+Extend $\gamma$ to $[0, \infty)$ by $\gamma(t) = \sup\{\gamma(q) : q \text{ dyadic},\, 0 \le q \le t\}$ (with $\gamma(0) = 0$) and set $\gamma(\infty) = 1$. If $0 \le t_1 < t_2 < \infty$, pick dyadics $t_1 < q_1 < q_2 < t_2$ to obtain $\gamma(t_1) \le \gamma(q_1) < \gamma(q_2) \le \gamma(t_2)$, so $\gamma : [0, \infty] \to [0, 1]$ is strictly increasing. Its image is dense in $[0, 1]$: if not, some $t \in [0, \infty)$ would have a jump $\gamma(t^-) < \gamma(t^+)$, so taking dyadics $p_k \uparrow t < r_k \downarrow t$ with $r_k - p_k = 2^{-k}$ gives $\gamma(r_k) = \gamma(p_k) c_k \to \gamma(t^-) \cdot 0 = \gamma(t^-)$ while $\gamma(r_k) \to \gamma(t^+)$, hence $\gamma(t^-) = \gamma(t^+)$. Since $\gamma(0) = 0$ and $\gamma(n) \to 1 = \gamma(\infty)$, $\gamma$ is a strictly increasing continuous surjection $[0, \infty] \to [0, 1]$ (in fact a homeomorphism), and continuity extends $\gamma(s + t) = \gamma(s)\gamma(t)$ from dyadic pairs to all $s, t \in [0, \infty]$. Define $\eta : [0, \infty] \to [0, 1]$ by $\eta(t) = 1 - e^{-t}$ for $t \in [0, \infty)$ and $\eta(\infty) = 1$; then $\eta$ is a strictly increasing homeomorphism satisfying $\eta(s + t) = 1 - e^{-s} e^{-t} = \eta(s) +_{\mathrm{std}} \eta(t)$. Consequently $\psi = \gamma \circ \eta^{-1} : [0, 1] \to [0, 1]$ is a strictly increasing homeomorphism fixing $0$ and $1$ with $\psi(u +_{\mathrm{std}} v) = m(\psi(u), \psi(v))$ for all $u, v \in [0, 1]$.
+
+\emph{Case~2: $m$ is nilpotent.} The set $N = \{x \in [0, 1] : x^2 = 1\}$ is closed, contains $1$ and some $x_0 \in (0, 1)$, and avoids $0$; set $c_1 = \min N \in (0, 1)$, so $c_1^2 = 1$ while $x^2 < 1$ for all $x \in [0, c_1)$. Put $c_0 = 1$ and, for each $k \ge 1$, inductively let $c_{k+1} \in (0, c_k)$ be the unique square root of $c_k$ ($c_{k+1}^2 = c_k < 1$); as in Case~1, $c_k \downarrow 0$, and $c_k^{2^{k-1}} = c_1$ for all $k \ge 1$. We prove by induction on $k \ge 1$ that $c_k^j < 1$ for $0 \le j < 2^k$ and $c_k^j = 1$ for $j \ge 2^k$. This holds for $k = 1$ ($c_1^0 = 0$, $c_1^1 = c_1 < 1$, $c_1^2 = 1$). Assuming it for $k$, we have $c_{k+1}^{2^{k+1}} = c_k^{2^k} = 1$; let $j_0 = \min\{j \ge 1 : c_{k+1}^j = 1\} \le 2^{k+1}$. If $j_0 = 2q$ is even, then $c_k^q = c_{k+1}^{2q} = 1$, giving $q \ge 2^k$ and $j_0 = 2q = 2^{k+1}$. If $j_0 = 2q + 1 < 2^{k+1}$ is odd, then $(c_{k+1}^{q+1})^2 = c_{k+1}^{j_0 + 1} = 1$ gives $c_{k+1}^{q+1} \in N$, hence $c_{k+1}^{q+1} \ge c_1 = c_{k+1}^{2^k}$, forcing $q + 1 = 2^k$ (as $c_1 < 1$) and $j_0 = 2^{k+1} - 1$; then $(c_{k+2}^{2^{k+1} - 1})^2 = c_{k+1}^{2^{k+1} - 1} = 1$ puts $c_{k+2}^{2^{k+1} - 1} \in N$, yielding $c_{k+2}^{2^{k+1} - 1} \ge c_1 = c_{k+2}^{2^{k+1}}$, contradicting strict monotonicity below $c_1 < 1$. Thus $j_0 = 2^{k+1}$.
+
+Now define $\psi(j / 2^k) = c_k^j$ for every dyadic rational $j / 2^k \in [0, 1]$ (with $\psi(0) = 0$ and $\psi(1) = c_k^{2^k} = 1$). Then $\psi(\min(1, q_1 + q_2)) = \psi(q_1)\psi(q_2)$ for all dyadics $q_1, q_2 \in [0, 1]$, and $\psi$ is strictly increasing on dyadics in $[0, 1]$ because $c_k^j < 1$ for $j < 2^k$. Extending $\psi$ to $[0, 1]$ by $\psi(t) = \sup\{\psi(q) : q \text{ dyadic},\, 0 \le q \le t\}$ gives a strictly increasing bijection $[0, 1] \to [0, 1]$: left and right limits at every $t \in (0, 1)$ agree since for dyadics $p_k \uparrow t < r_k \downarrow t$ with $r_k - p_k = 2^{-k}$, $\psi(r_k) = \psi(p_k) c_k \to \psi(t^-)$, while at $t = 1$, since $c_k \to 0$ and $\psi(1 - 2^{-k}) c_k = \psi(1) = 1$, setting $L = \lim_{k \to \infty} \psi(1 - 2^{-k}) \in [0, 1]$ and passing to the limit gives $L = L \cdot 0 = 1$. Hence $\psi : [0, 1] \to [0, 1]$ is a strictly increasing homeomorphism fixing $0$ and $1$, and continuity yields $\psi(\min(1, u + v)) = m(\psi(u), \psi(v))$ for all $u, v \in [0, 1]$.
+\end{proof}
+
+
+\begin{namedstmt}[{$I$-semigroup ordinal-sum classification and realization}]{Theorem 3.3}
+Every $m \in \mathcal{I}$ is commutative, satisfies $m(x, y) \ge \max(x, y)$, is non-decreasing in each argument, and admits an ordinal-sum decomposition over $E = E(m)$: $E \subseteq [0, 1]$ is closed with $0, 1 \in E$, $m(x, y) = \max(x, y)$ whenever an element of $E$ separates $x$ and $y$, and on the closure $[\alpha, \beta]$ of every complementary gap $(\alpha, \beta)$ of $E$, $m$ preserves $[\alpha, \beta]$ and is conjugate via a strictly increasing homeomorphism $\psi : [0, 1] \to [\alpha, \beta]$ ($\psi(0) = \alpha$, $\psi(1) = \beta$) to $+_{\mathrm{nil}}$ if some $x \in (\alpha, \beta)$ has $m(x, x) = \beta$ and to $+_{\mathrm{std}}$ otherwise. Conversely, for every closed set $E \subseteq [0, 1]$ with $0, 1 \in E$ and every Boolean function $\nu : \mathbb{R} \to \{0, 1\}$, there exists $m \in \mathcal{I}$ with $E(m) = E$ realizing the ordinal-sum decomposition with gap labeling $\nu(\alpha)$ on each complementary gap $(\alpha, \beta)$.
+\end{namedstmt}
+
+\begin{proof}
+For necessity, let $m \in \mathcal{I}$ and $E = E(m)$. By Lemma~3.1, $E$ is closed with $0, 1 \in E$, $m(x, y) \ge \max(x, y)$, $m(x, y) = \max(x, y)$ across every separator $e \in E$, and for every complementary gap $(\alpha, \beta)$ of $E$, $[\alpha, \beta]$ is closed under $m$ with unit $\alpha$ (since $\alpha x = x\alpha = x$ for $x \ge \alpha$ by Lemma~3.1(2)) and absorbing element $\beta$ (since $\beta x = x\beta = \beta$ for $x \le \beta$). Transporting $m|_{[\alpha, \beta]^2}$ to $[0, 1]$ along $\alpha_{\alpha, \beta}$ yields an $I$-semigroup with idempotent set $\{0, 1\}$, to which Lemma~3.2 provides a strictly increasing homeomorphism $[0, 1] \to [0, 1]$ conjugating $+_{\mathrm{nil}}$ (when $\exists x \in (\alpha, \beta),\, x^2 = \beta$) or $+_{\mathrm{std}}$ (otherwise) to $\alpha_{\alpha, \beta \ast}(m|_{[\alpha, \beta]^2})$; composing with $\alpha_{\alpha, \beta}^{-1}$ yields $\psi : [0, 1] \to [\alpha, \beta]$. Commutativity follows on every pair $(x, y)$: either an element of $E$ lies in $[\min(x, y), \max(x, y)]$, giving $m(x, y) = \max(x, y) = m(y, x)$, or $x, y$ lie in a single gap $(\alpha, \beta)$, where $m$ is conjugate to the commutative model $+_{\mathrm{std}}$ or $+_{\mathrm{nil}}$. For monotonicity in the second variable (the first following by commutativity), let $y_1 \le y_2$: if some $e \in E$ separates $x$ and $y_1$, then either $x \le e \le y_1 \le y_2$ (giving $m(x, y_1) = y_1 \le y_2 = m(x, y_2)$) or $y_1 \le e \le x$ (giving $m(x, y_1) = x \le \max(x, y_2) \le m(x, y_2)$); otherwise $x, y_1$ lie in a single gap $(\alpha, \beta)$, whence if $y_2 \le \beta$ monotonicity of $+_{\mathrm{std}}$ and $+_{\mathrm{nil}}$ gives $m(x, y_1) \le m(x, y_2) \le \beta$, while if $y_2 > \beta$ then $m(x, y_1) \le \beta < y_2 = m(x, y_2)$.
+
+For realization (compare Ling \cite{Lin65} and Jenei \cite{Jen02}), let $E \subseteq [0, 1]$ be closed with $0, 1 \in E$ and $\nu : \mathbb{R} \to \{0, 1\}$. For each $x \in [0, 1] \setminus E$, set $\alpha_x = \sup(E \cap [0, x]) \in E$ and $\beta_x = \inf(E \cap [x, 1]) \in E$, so $(\alpha_x, \beta_x)$ is the unique complementary gap containing $x$. Define $m : [0, 1]^2 \to [0, 1]$ by $m(x, y) = \max(x, y)$ if $E \cap [\min(x, y), \max(x, y)] \neq \emptyset$, and otherwise (when $x, y$ lie in a common gap $(\alpha, \beta)$) by
+\[
+m(x, y) = \alpha + (\beta - \alpha)\, g_{\nu(\alpha)}\left(\frac{x - \alpha}{\beta - \alpha}, \frac{y - \alpha}{\beta - \alpha}\right),
+\]
+
+where $g_1 = +_{\mathrm{nil}}$ and $g_0 = +_{\mathrm{std}}$. Notice $\max(x, y) \le m(x, y) \le \beta$ on every gap $(\alpha, \beta)$, and the formula agrees with $\max(x, y)$ whenever $x \in \{\alpha, \beta\}$ or $y \in \{\alpha, \beta\}$. This establishes continuity at every $(x_0, y_0) \in [0, 1]^2$: if $(x_0, y_0) \in (\alpha, \beta)^2$, then $m$ agrees with the continuous affine-rescaled $g_{\nu(\alpha)}$ on the open square $(\alpha, \beta)^2$; if $x_0 < y_0$ with some $e \in E \cap (x_0, y_0)$, then $m = \max$ on $[0, e) \times (e, 1]$; if $x_0 \in (\alpha, \beta)$ and $y_0 = \beta$ (or $x_0 = \alpha$ and $y_0 \in (\alpha, \beta)$, or symmetric pairs), then $m$ agrees with the affine-rescaled $g_{\nu(\alpha)}$ on $[\alpha, \beta]^2$ and with $\max$ outside, and both converge to $y_0$ as $(x, y) \to (x_0, y_0)$ because $|m(x, y) - \max(x, y)| \le \beta' - \alpha'$ whenever $x, y$ fall in any other gap $(\alpha', \beta')$; finally, if $x_0 = y_0 = e \in E$, given $\varepsilon > 0$ take $\delta = \varepsilon/2$: for $|x - e| < \delta$ and $|y - e| < \delta$, either an element of $E$ separates $x$ and $y$ (giving $|m(x, y) - e| = |\max(x, y) - e| < \delta < \varepsilon$), or $x, y$ lie in a single gap $(\alpha, \beta)$ on one side of $e$ (say $e \le \alpha < x, y < \beta$): if $\beta - \alpha < \varepsilon/2$ then $e \le \max(x, y) \le m(x, y) \le \beta < x + \varepsilon/2 < e + \varepsilon$, while there are only finitely many gaps of length at least $\varepsilon/2$, so shrinking $\delta$ below all their positive distances to $e$ leaves at most the single gap with $\alpha = e$ (and one with $\beta = e$), on which continuity of the rescaled $g_{\nu(\alpha)}$ at $(e, e)$ yields $|m(x, y) - e| < \varepsilon$.
+
+Clearly $m(0, x) = m(x, 0) = x$, $m(1, x) = m(x, 1) = 1$, $m(x, y) = m(y, x)$, and $E(m) = E$ (as neither $+_{\mathrm{std}}$ nor $+_{\mathrm{nil}}$ has interior idempotents). Moreover $m$ is non-decreasing in each argument by the same case split as above. For associativity $m(m(x, y), z) = m(x, m(y, z))$, if all three of $x, y, z$ lie in a common closed gap $[\alpha, \beta]$, associativity holds because $g_{\nu(\alpha)}$ is associative; otherwise some $e \in E$ separates one element from the other two. If $e \le z$ and $x, y \le e$, then $m(x, y) \le e \le z$ and $m(y, z) = z$, so both sides equal $z$; if $x \le e$ and $e \le y, z$, then $m(x, y) = y$ and $e \le m(y, z)$, so both sides equal $m(y, z)$; if $x, z \le e \le y$, then $m(x, y) = y = m(y, z)$ and both sides equal $y$; and if $y \le e \le x, z$, then $m(x, y) = x$ and $m(y, z) = z$, so both sides equal $m(x, z)$. Thus $m \in \mathcal{I}$ and realizes $(E, \nu)$.
+\end{proof}
+
+
+\subsection{Conjugacy Invariants and Continuum Many Classes}
+
+
+\begin{namedstmt}[{$I$-semigroup isomorphism criterion and $2^{\aleph_0}$ classes}]{Theorem 3.4}
+\leavevmode\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Two operations $m_1, m_2 \in \mathcal{I}$ are topologically conjugate ($\varphi_\ast m_1 = m_2$ for some $\varphi \in \mathrm{Homeo}([0, 1])$) if and only if there exists a strictly increasing $\varphi \in \mathrm{Homeo}([0, 1])$ with $\varphi(0) = 0$ and $\varphi(1) = 1$ such that $\varphi(E(m_1)) = E(m_2)$ and, for every complementary gap $(\alpha, \beta)$ of $E(m_1)$, $(\alpha, \beta)$ is nilpotent for $m_1$ if and only if $(\varphi(\alpha), \varphi(\beta))$ is nilpotent for $m_2$.
+\item The map $\psi : [0, \infty] \to [0, 1]$ defined by $\psi(x) = 1 - e^{-x}$ for $x < \infty$ and $\psi(\infty) = 1$ is a strictly increasing topological monoid isomorphism $([0, \infty], +, 0) \to ([0, 1], +_{\mathrm{std}}, 0)$. The three operations $\max, +_{\mathrm{std}}, +_{\mathrm{nil}}$ lie in $\mathcal{I}$ and are pairwise non-conjugate.
+\item There exists a map $F : \{0, 1\}^{\mathbb{N}} \to \mathcal{I}$ such that $F(s_1)$ is topologically conjugate to $F(s_2)$ if and only if $s_1 = s_2$; hence $\mathcal{I}$ has $2^{\aleph_0}$ distinct homeomorphism classes.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) If $\varphi_\ast m_1 = m_2$, then $\varphi(0)$ is the unique unit of $m_2$, so $\varphi(0) = 0$ and therefore $\varphi(1) = 1$ and $\varphi$ is strictly increasing; furthermore $m_2(\varphi(x), \varphi(x)) = \varphi(m_1(x, x))$ shows that $\varphi$ preserves idempotents, complementary gaps, and existence of interior square roots of the right gap endpoint. Conversely, let $\varphi \in \mathrm{Homeo}([0, 1])$ be strictly increasing and match idempotent sets and gap types. For each complementary gap $(\alpha, \beta)$ of $E(m_1)$, Theorem~3.3 supplies strictly increasing homeomorphisms $\psi_1 : [0, 1] \to [\alpha, \beta]$ and $\psi_2 : [0, 1] \to [\varphi(\alpha), \varphi(\beta)]$ conjugating the same model $g \in \{+_{\mathrm{std}}, +_{\mathrm{nil}}\}$ to $m_1|_{[\alpha, \beta]^2}$ and $m_2|_{[\varphi(\alpha), \varphi(\beta)]^2}$. Define $\widetilde{\varphi} : [0, 1] \to [0, 1]$ by $\widetilde{\varphi}(x) = \varphi(x)$ for $x \in E(m_1)$ and $\widetilde{\varphi}(x) = \psi_2(\psi_1^{-1}(x))$ for $x \in (\alpha, \beta)$. Since $\psi_2(\psi_1^{-1}(\alpha)) = \varphi(\alpha)$ and $\psi_2(\psi_1^{-1}(\beta)) = \varphi(\beta)$ and each $\psi_2 \circ \psi_1^{-1}$ is a strictly increasing bijection $(\alpha, \beta) \to (\varphi(\alpha), \varphi(\beta))$, $\widetilde{\varphi}$ is a strictly increasing bijection $[0, 1] \to [0, 1]$, hence a homeomorphism, and satisfies $\widetilde{\varphi}_\ast m_1 = m_2$ both on every gap and across every idempotent separator.
+
+(2) The identity $\psi(a + b) = 1 - e^{-a} e^{-b} = \psi(a) +_{\mathrm{std}} \psi(b)$ for $a, b \in [0, \infty]$ is immediate. The operations $\max, +_{\mathrm{std}}, +_{\mathrm{nil}}$ lie in $\mathcal{I}$ with $E(\max) = [0, 1]$ and $E(+_{\mathrm{std}}) = E(+_{\mathrm{nil}}) = \{0, 1\}$, while $(0, 1)$ is strict for $+_{\mathrm{std}}$ ($(1 - u)^2 > 0$ for $u < 1$) and nilpotent for $+_{\mathrm{nil}}$ ($1/2 +_{\mathrm{nil}} 1/2 = 1$); hence they are pairwise non-conjugate by (1).
+
+(3) Set $a_k = 1 - 2^{-k}$ for $k \in \mathbb{N}$ and $E_{\mathrm{dyad}} = \{a_k : k \in \mathbb{N}\} \cup \{1\} \subseteq [0, 1]$. Since $a_k$ is strictly increasing with $a_0 = 0$ and $a_k \to 1$, $E_{\mathrm{dyad}}$ is closed with $0, 1 \in E_{\mathrm{dyad}}$, and its complementary gaps are precisely $(a_k, a_{k+1})$ for $k \in \mathbb{N}$. For each $s : \mathbb{N} \to \{0, 1\}$, let $F(s) \in \mathcal{I}$ be the ordinal sum of Theorem~3.3 with idempotent set $E_{\mathrm{dyad}}$ and gap label $\nu_s(a_k) = s(k)$. If $\varphi_\ast F(s_1) = F(s_2)$, then $\varphi$ is a strictly increasing homeomorphism sending $E_{\mathrm{dyad}}$ onto $E_{\mathrm{dyad}}$ with $\varphi(0) = 0$ and $\varphi(1) = 1$. By induction on $k$, $\varphi(a_k) = a_k$ (as $a_{k+1} = \min(E_{\mathrm{dyad}} \cap (a_k, 1])$ is preserved by any order-automorphism of $E_{\mathrm{dyad}}$), so $\varphi$ maps $(a_k, a_{k+1})$ onto $(a_k, a_{k+1})$ and preserves its nilpotency label, giving $s_1(k) = s_2(k)$ for all $k \in \mathbb{N}$.
+\end{proof}
+
+
+\subsection{General Commutative Monoids, Signed \texorpdfstring{$t$}{t}-Norms, and Non-Commutative Monoids}
+
+We next drop the absorbing-endpoint condition $m(1, x) = 1$ and analyze general operations in $\mathcal{M}_0^{\mathrm{comm}}([0, 1])$ and $\mathcal{M}_0([0, 1])$ (compare Wallace \cite{Wal55}, Cohen and Wade \cite{CW58}, and Hofmann and Mostert \cite{HM66}).
+
+
+\begin{namedstmt}[{Structure of $\mathcal{M}_0^{\mathrm{comm}}([0, 1])$, signed $t$-norms, and exotic witnesses}]{Theorem 3.5}
+\leavevmode\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Every $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ has a unique two-sided absorbing element $z \in [0, 1]$; moreover $z > 0$, and for all $x, y \in [0, z]$ one has $\max(x, y) \le m(x, y) \le z$, so $[0, z]$ is an $I$-semigroup core of $m$.
+\item For every $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ and $x, y \in [0, 1]$, if $m(x, y) = 0$ then either $x = 0$ (and $y = 0$) or $x = y = 1$ with $m(1, 1) = 0$; in particular the group of units of $m$ is $\{0\}$ when $m(1, 1) \neq 0$ and $\{0, 1\} \cong \mathbb{Z}/2$ when $m(1, 1) = 0$.
+\item An operation $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ satisfies $m(1, 1) = 0$ if and only if there exist a continuous $t$-norm $T \in \mathcal{T}$ and a homeomorphism $\Phi : [-1, 1] \to [0, 1]$ conjugating the $\mathbb{Z}/2$-signed $t$-norm
+\[
+s_T(x, y) = \begin{cases} T(|x|, |y|), & xy \ge 0, \\ -T(|x|, |y|), & xy < 0, \end{cases}
+\]
+to $m$. Moreover, for $T_1, T_2 \in \mathcal{T}$, $s_{T_1}$ and $s_{T_2}$ are topologically conjugate on $[-1, 1]$ if and only if $T_1$ and $T_2$ are topologically conjugate on $[0, 1]$.
+\item There exist $m_{\mathrm{asym}}, m_{\mathrm{fold}} \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ with interior absorbing elements $z_1 = 2/3$ and $z_2 = 1/2$, respectively, such that $m_{\mathrm{asym}}(1, 1) = 1/2 \in (0, z_1)$ and $m_{\mathrm{fold}}$ is an idempotent band ($m_{\mathrm{fold}}(x, x) = x$ for all $x$) with $m_{\mathrm{fold}}(1, 1) = 1$.
+\item There exists $m_{\mathrm{aff}} \in \mathcal{M}_0([0, 1])$ that is non-commutative and admits no two-sided absorbing element.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) Let $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$, writing $xy = m(x, y)$. For each $x \in [0, 1]$, the principal ideal $I_x = L_x([0, 1])$ is non-empty and compact. Any finite intersection $I_{x_1} \cap \dots \cap I_{x_k}$ contains $x_1 \dots x_k$ by commutativity and associativity, so $K = \bigcap_{x \in [0, 1]} I_x$ is non-empty by compactness of $[0, 1]$. For any $z \in K$ and any $x, w \in [0, 1]$, writing $z = xu$ gives $zw = x(uw) \in I_x$, so $I_z \subseteq K$, while $K \subseteq I_z$ by definition; hence $K = I_z = L_z([0, 1])$ is a compact connected subinterval of $[0, 1]$. Choosing $e \in K$ with $ze = z$, every $w = zv \in K$ obeys $we = (ze)v = zv = w$, and $e \in K = I_w$ yields an inverse for $w$ in $K$, making $(K, m, e)$ a topological group. By Proposition~2.3(2), $K$ cannot be a non-degenerate closed interval, so $K = \{z\}$ is a singleton; thus $zx = xz = z$ for all $x \in [0, 1]$. Uniqueness follows from $z' = z'z = z$, and $z > 0$ since $0 \cdot 1 = 1 \neq 0$.
+
+To verify that $[0, z]$ is closed under $m$, let $x, y \in [0, z]$; by commutativity assume $0 \le x \le y \le z$, and suppose for contradiction that $xy > z$. As $t$ runs over $[0, y]$, $tx$ moves continuously from $0 \cdot x = x \le z$ to $yx = xy > z$, so the intermediate value theorem yields $s \in [0, y]$ with $sx = z$. Next, as $t$ runs over $[0, z]$, $st$ moves continuously from $s \cdot 0 = s \le y$ to $sz = z \ge y$, yielding $r \in [0, z]$ with $sr = y$. Then $xy = x(sr) = (sx)r = zr = z$, contradicting $xy > z$. Hence $xy \in [0, z]$ for all $x, y \in [0, z]$; rescaling $m|_{[0, z]^2}$ by $\alpha_{0, z}$ produces an $I$-semigroup, and Lemma~3.1(1) gives $\max(x, y) \le xy \le z$ on $[0, z]^2$.
+
+(2) Suppose $m(x, y) = 0$ with $x \neq 0$. Then $x$ and $y$ lie in the group of units $G$ of $([0, 1], m, 0)$, so $L_x : [0, 1] \to [0, 1]$ is a homeomorphism mapping $\{0, 1\}$ onto $\{0, 1\}$. Since $L_x(0) = x \neq 0$, we must have $x = 1$ and $L_1(1) = 0$, so $m(1, 1) = 0$ and $y = m(1, m(1, y)) = m(1, 0) = 1$.
+
+(3) Suppose $m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ satisfies $m(1, 1) = 0$, and let $z \in (0, 1]$ be the absorbing element from (1). The involution $\iota(x) = m(1, x)$ satisfies $\iota(\iota(x)) = m(m(1, 1), x) = x$, so $\iota \in \mathrm{Homeo}([0, 1])$ reverses orientation ($\iota(0) = 1$, $\iota(1) = 0$) and has $\iota(z) = z$ as its unique fixed point, giving $0 < z < 1$ and $\iota([0, z]) = [z, 1]$ strictly decreasingly. By (1), $m$ preserves $[0, z]$ with unit $0$ and absorbing element $z$; transport $m|_{[0, z]^2}$ to a continuous $t$-norm $T \in \mathcal{T}$ via the strictly decreasing affine map $\beta : [0, z] \to [0, 1]$, $\beta(u) = 1 - u/z$ (so $\beta(0) = 1$, $\beta(z) = 0$). Define $\Phi : [-1, 1] \to [0, 1]$ by $\Phi(t) = \beta^{-1}(t) = z(1 - t)$ for $t \in [0, 1]$ and $\Phi(t) = \iota(\beta^{-1}(-t)) = \iota(z(1 + t))$ for $t \in [-1, 0]$; since both branches agree at $t = 0$ (giving $\Phi(0) = z$), $\Phi(1) = 0$, $\Phi(-1) = 1$, and $\Phi$ is a strictly decreasing bijection $[-1, 1] \to [0, 1]$, $\Phi$ is a homeomorphism. Moreover $\Phi(-t) = \iota(\Phi(t))$ for all $t \in [-1, 1]$, and for $t_1, t_2 \in [0, 1]$ one has $m(\Phi(t_1), \Phi(t_2)) = \Phi(T(t_1, t_2))$ while $m(\Phi(-t_1), \Phi(t_2)) = m(1, m(\Phi(t_1), \Phi(t_2))) = \iota(\Phi(T(t_1, t_2))) = \Phi(-T(t_1, t_2))$ and $m(\Phi(-t_1), \Phi(-t_2)) = m(m(1, 1), m(\Phi(t_1), \Phi(t_2))) = \Phi(T(t_1, t_2))$, so $\Phi_\ast s_T = m$. Conversely, for any $T \in \mathcal{T}$, $s_T$ is continuous on $[-1, 1]^2$ (since $T(|x|, |y|) = 0$ along $xy = 0$), commutative (as $T$ is commutative by Theorem~3.3 applied to $\rho_\ast T$), and associative with unit $1$ and $(-1) \ast (-1) = 1$, so any conjugate $\Phi_\ast s_T$ on $[0, 1]$ has unit $\Phi(1) \in \{0, 1\}$; if $\Phi_\ast s_T \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$, then $\Phi(1) = 0$, hence $\Phi(-1) = 1$ and $(\Phi_\ast s_T)(1, 1) = \Phi(s_T(-1, -1)) = \Phi(1) = 0$. Finally, if $\Psi_\ast s_{T_1} = s_{T_2}$ on $[-1, 1]$, then $\Psi$ preserves the unique identity $1$, the unique absorbing element $0$, and the opposite endpoint $-1$, so $\Psi|_{[0, 1]}$ is a homeomorphism $[0, 1] \to [0, 1]$ conjugating $T_1$ to $T_2$; conversely, any $\varphi \in \mathrm{Homeo}([0, 1])$ with $\varphi_\ast T_1 = T_2$ fixes $0$ and $1$ and extends oddly to $\Psi(t) = \mathrm{sgn}(t)\, \varphi(|t|) \in \mathrm{Homeo}([-1, 1])$ satisfying $\Psi_\ast s_{T_1} = s_{T_2}$.
+
+(4) Define $m_{\mathrm{asym}} \in \mathcal{O}([0, 1])$ by transporting ordinary real multiplication on $[-1/2, 1]$ (which is closed under multiplication since $(-1/2)^2 = 1/4 \le 1$ and $(-1/2) \cdot 1 = -1/2$, with unit $1$ and absorbing element $0$) along the affine orientation-reversing homeomorphism $\psi : [-1/2, 1] \to [0, 1]$, $\psi(t) = 2(1 - t)/3$, so explicitly $m_{\mathrm{asym}}(x, y) = 2/3 - (2/3 - x)(2/3 - y) \cdot (3/2) = x + y - \frac{3}{2} xy$. Then $m_{\mathrm{asym}} \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$ has absorbing element $z_1 = \psi(0) = 2/3 \in (0, 1)$ and $m_{\mathrm{asym}}(1, 1) = \psi((-1/2)^2) = \psi(1/4) = 1/2 \in (0, 2/3)$.
+
+Next define the folded-min operation $m_{\mathrm{fold}} \in \mathcal{O}([0, 1])$ by
+\[
+m_{\mathrm{fold}}(x, y) = \begin{cases} \max(x, y), & x \le 1/2 \text{ and } y \le 1/2, \\ 1/2 + \min(|x - 1/2|, |y - 1/2|), & \max(x, y) > 1/2. \end{cases}
+\]
+
+Writing $\max(x, y) = 1/2 - \min(|x - 1/2|, |y - 1/2|)$ for $x, y \le 1/2$, both branches equal $1/2$ whenever $\max(x, y) = 1/2$ (as $\min(|x - 1/2|, |y - 1/2|) = 0$), so $m_{\mathrm{fold}}$ is continuous. Every pair obeys $|m_{\mathrm{fold}}(x, y) - 1/2| = \min(|x - 1/2|, |y - 1/2|)$, while the sign of $m_{\mathrm{fold}}(x, y) - 1/2$ (when non-zero) is negative if and only if both $x < 1/2$ and $y < 1/2$; since both $\min$ and logical conjunction are commutative and associative, so is $m_{\mathrm{fold}}$. One checks immediately that $0$ is the identity, $z_2 = 1/2$ is absorbing, $m_{\mathrm{fold}}(x, x) = x$ for all $x \in [0, 1]$, and $m_{\mathrm{fold}}(1, 1) = 1$ (note also that $m_{\mathrm{fold}}(1/4, 3/4) = 3/4 > 5/8 = m_{\mathrm{fold}}(3/8, 3/4)$, so $m_{\mathrm{fold}}$ is not monotone).
+
+(5) Embed $[0, 1]$ into the real affine monoid $\mathrm{Aff}_+ = ([0, 1] \times [0, 1],\, (a_1, b_1)(a_2, b_2) = (a_1 a_2, a_1 b_2 + b_1))$ onto the broken segment $L = ([0, 1] \times \{0\}) \cup (\{0\} \times [0, 1])$ via $\kappa(x) = (\max(0, 1 - 2x), \max(0, 2x - 1))$, with left inverse $(a, b) \mapsto (1 - a + b)/2$. If $(a_1, b_1), (a_2, b_2) \in L$, then either $a_1 = 0$ (giving $(0, b_1) \in L$) or $b_1 = 0$ and either $b_2 = 0$ (giving $(a_1 a_2, 0) \in L$) or $a_2 = 0$ (giving $(0, a_1 b_2) \in L$ since $0 \le a_1 b_2 \le 1$). Thus $L$ is a closed submonoid with identity $(1, 0) = \kappa(0)$, defining the continuous associative monoid
+\[
+m_{\mathrm{aff}}(x, y) = \frac{1 - a_1 a_2 + a_1 b_2 + b_1}{2} = \begin{cases} x + y - 2xy, & x, y \le 1/2, \\ 1/2 + (1 - 2x)(y - 1/2), & x \le 1/2 \le y, \\ x, & x \ge 1/2, \end{cases}
+\]
+
+with two-sided identity $0$. Every $x \in [1/2, 1]$ is a left zero ($m_{\mathrm{aff}}(x, y) = x$ for all $y$), so $m_{\mathrm{aff}}(1, 1/2) = 1 \neq 1/2 = m_{\mathrm{aff}}(1/2, 1)$ (non-commutative) and no $z \in [0, 1]$ can be two-sided absorbing (since $m_{\mathrm{aff}}(1, z) = 1$ and $m_{\mathrm{aff}}(1/2, z) = 1/2$).
+\end{proof}
+
+Table~1 summarizes the representative monoid families on $[0, 1]$ with identity $0$.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Representative topological monoid structures on $[0, 1]$ with identity $0$.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}lll>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+Operation $m$ on $[0, 1]$ & Formula or model & Commutative & Absorbing $z$ & $m(1, 1)$ & Idempotent set $E(m)$ \\
+\midrule
+$\max$ & $\max(x, y)$ & yes & $1$ & $1$ & $[0, 1]$ \\
+$+_{\mathrm{std}}$ & $x + y - xy$ & yes & $1$ & $1$ & $\{0, 1\}$ \\
+$+_{\mathrm{nil}}$ & $\min(1, x + y)$ & yes & $1$ & $1$ & $\{0, 1\}$ \\
+$F(s)$ ($s \in \{0, 1\}^{\mathbb{N}}$) & dyadic ordinal sum & yes & $1$ & $1$ & $\{1 - 2^{-k}\} \cup \{1\}$ \\
+$s_{\mathrm{std}}, s_{\mathrm{Luk}}, s_{\mathrm{min}}$ & signed $t$-norm via $(1 - t)/2$ & yes & $1/2$ & $0$ & $\{0, 1/2\}$ or $[0, 1/2]$ \\
+$m_{\mathrm{asym}}$ & $x + y - \frac{3}{2} xy$ & yes & $2/3$ & $1/2$ & $\{0, 2/3\}$ \\
+$m_{\mathrm{fold}}$ & folded distance band & yes & $1/2$ & $1$ & $[0, 1]$ \\
+$m_{\mathrm{aff}}$ & affine left-zero extension & no & none & $1$ & $\{0\} \cup [1/2, 1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Antipodal Rigidity, Automatic Commutativity, and Three-Zone Semiring Classification}
+
+
+\subsection{Antipodal Constants and Automatic Multiplicative Commutativity}
+
+
+\begin{namedstmt}[{Antipodal endpoints, automatic commutativity, and $[0, \infty]$ semiring obstructions}]{Theorem 4.1}
+Let $a < b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every topological semiring $([a, b], +, \cdot, 0_S, 1_S)$ (with no multiplicative commutativity assumed), $(0_S, 1_S) \in \{(a, b), (b, a)\}$ and $\cdot$ is commutative; hence $\mathcal{S}([a, b]) = \mathcal{S}^{\mathrm{comm}}([a, b])$. Moreover, $([a, b], \cdot, 1_S, 0_S)$ is conjugate to a continuous $t$-norm in $\mathcal{T}$.
+\item For every $\sigma > 0$, there is no pair of continuous operations $(+, \cdot)$ on $[0, \infty]$ satisfying $x + y = (x^{1/\sigma} + y^{1/\sigma})^\sigma$ and $x \cdot y = xy$ for all real $x, y \ge 0$; likewise there is no continuous pair $(+, \cdot)$ on $[0, \infty]$ satisfying $x + y = \max(x, y)$ and $x \cdot y = xy$ for all real $x, y \ge 0$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) Applying Theorem~2.1 separately to the additive monoid $([a, b], +, 0_S)$ and to the multiplicative monoid $([a, b], \cdot, 1_S)$ yields $0_S \in \{a, b\}$ and $1_S \in \{a, b\}$. If $0_S = 1_S$, then for every $x \in [a, b]$ we have $x = 1_S \cdot x = 0_S \cdot x = 0_S$, contradicting $a < b$. Thus $(0_S, 1_S) \in \{(a, b), (b, a)\}$. Transporting $\cdot$ to $[0, 1]$ via $\rho \circ \alpha_{a, b}$ when $(0_S, 1_S) = (a, b)$ or via $\alpha_{a, b}$ when $(0_S, 1_S) = (b, a)$ produces an operation $m \in \mathcal{I}$ (unit $0$ and two-sided absorbing element $1$), which is automatically commutative by Theorem~3.3; transporting back shows that $\cdot$ is commutative and conjugate to a continuous $t$-norm. Finally, (2) is an immediate consequence of Proposition~2.3(1) applied to the multiplicative component $\cdot$.
+\end{proof}
+
+
+\subsection{The Three-Zone Classification Theorem}
+
+By Theorem~4.1(1) and transport along $\alpha_{a, b}$ (or $\rho \circ \alpha_{a, b}$), classifying all topological semirings on $[a, b]$ reduces to classifying $\mathcal{S}_{0, 1}([0, 1])$. Note that a continuous $t$-norm $T \in \mathcal{T}$ is simply $\rho_\ast m$ for $m \in \mathcal{I}$, so by Theorem~3.3 every $T \in \mathcal{T}$ is commutative, non-decreasing in each argument, and satisfies $T(x, y) \le \min(x, y)$, with $T(x, y) = \min(x, y)$ whenever a multiplicative idempotent $c = T(c, c)$ satisfies $\min(x, y) \le c \le \max(x, y)$.
+
+
+\begin{namedstmt}[{Three-zone classification of $\mathcal{S}_{0, 1}([0, 1])$}]{Theorem 4.2}
+\leavevmode\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item A pair $(+, \cdot) \in \mathcal{O}([0, 1])^2$ lies in $\mathcal{S}_{0, 1}([0, 1])$ if and only if there exists a three-zone datum $D = (z, e, \theta, M)$ on $[0, 1]$, meaning $0 < z \le e \le 1$, a continuous antitone function $\theta : [0, z] \to [z, 1]$ with $\theta(0) = 1$ and $\theta(z) = z$, and a continuous $t$-norm $M$ on $[0, z]$ with identity $z$ and absorbing element $0$, such that $(+, \cdot)$ is given by the three-zone formulas of Theorem~1.2.
+\item The datum $D = (z, e, \theta, M)$ realizing $(+, \cdot)$ is unique, with $z$ the unique additive absorbing element, $e = 1 + 1$, $\theta(x) = x + 1$ for $x \in [0, z]$, and $M = \cdot|_{[0, z]^2}$.
+\item Every $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$ with datum $(z, e, \theta, M)$ satisfies $x + x = \min(e, x)$ and $(x + x) + (x + x) = x + x$ for all $x \in [0, 1]$; moreover $x + x = x$ holds for all $x \in [0, 1]$ if and only if $e = 1$.
+\item If $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$ has no interior multiplicative idempotent ($x^2 \neq x$ for all $x \in (0, 1)$), then $+ = \max$. In particular, $(+, \cdot_{\mathrm{std}}) \in \mathcal{S}_{0, 1}([0, 1])$ if and only if $+ = \max$, and $(+, \cdot_{\mathrm{Luk}}) \in \mathcal{S}_{0, 1}([0, 1])$ if and only if $+ = \max$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+\emph{Necessity in (1).} Let $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$. By Theorem~4.1(1), $\cdot \in \mathcal{T}$ is a continuous $t$-norm (commutative, bi-monotone, $xy \le \min(x, y)$). By Theorem~3.5(1) applied to $(+, 0)$, there exists a unique additive absorbing element $z \in (0, 1]$, and $+|_{[0, z]^2}$ is an $I$-semigroup satisfying $\max(x, y) \le x + y \le z$ on $[0, z]^2$.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Step~1 (Multiplicative idempotency on $[z, 1]$, lower addition, and formula for $\cdot$).} By distributivity, $z^2 + z = z(z + 1) = z^2$, and since $z$ is additively absorbing, $z = z^2 + z = z^2$. Thus $z$ is an idempotent of the continuous $t$-norm $\cdot$, which yields $uy = \min(u, y) = u$ whenever $0 \le u \le z \le y \le 1$. Set $e = 1 + 1 \in [0, 1]$; then $z = z + z = z(1 + 1) = ze \le \min(z, e) \le e$, so $0 < z \le e \le 1$. For every $u \in [0, z]$, $u \le z \le e$ gives $u + u = u(1 + 1) = ue = u$, so the $I$-semigroup $+|_{[0, z]^2}$ is idempotent and therefore $x + y = \max(x, y)$ for all $x, y \in [0, z]$ by Theorem~3.3. Next, for every $w \in [z, 1]$, the continuous map $u \mapsto u + 1$ satisfies $0 + 1 = 1$ and $z + 1 = z$, so the intermediate value theorem yields $u \in [0, z]$ with $u + 1 = w$; multiplying by $w \ge z \ge u$ (so $wu = u$) gives $w^2 = w(u + 1) = wu + w = u + (u + 1) = (u + u) + 1 = u + 1 = w$. Hence every $w \in [z, 1]$ is an idempotent of the $t$-norm $\cdot$, which forces $xy = \min(x, y)$ whenever $\max(x, y) \ge z$, while $M = \cdot|_{[0, z]^2}$ preserves $[0, z]$ (as $xy \le \min(x, y) \le z$) and is a continuous $t$-norm on $[0, z]$ with unit $z$ and zero $0$.
+\item \emph{Step~2 (The antitone bridge $\theta$ and cross-zone sums).} Define $\theta(x) = x + 1$ for $x \in [0, z]$. Continuity is immediate, with $\theta(0) = 0 + 1 = 1$ and $\theta(z) = z + 1 = z$. For every $x \in [0, z]$, multiplying by $z$ gives $z \theta(x) = zx + z = x + z = z$, so $\theta(x) \ge z \theta(x) = z$, proving $\theta([0, z]) \subseteq [z, 1]$. Now let $x \le z \le y$: since $yx = \min(y, x) = x$, distributivity gives
+\[
+x + y = yx + y \cdot 1 = y(x + 1) = y \theta(x) = \min(y, \theta(x)),
+\]
+
+because $\theta(x) \ge z$ (and $y \ge z$). Commutativity of $+$ yields $x + y = \min(x, \theta(y))$ for $y \le z \le x$. To see that $\theta$ is antitone, let $0 \le x_1 \le x_2 \le z$: then $x_1 + x_2 = \max(x_1, x_2) = x_2$, so
+\[
+\theta(x_2) = (x_1 + x_2) + 1 = x_1 + (x_2 + 1) = x_1 + \theta(x_2) = \min(\theta(x_2), \theta(x_1)),
+\]
+
+which gives $\theta(x_2) \le \theta(x_1)$.
+\item \emph{Step~3 (Upper-zone sums).} Let $x, y \in [z, 1]$; by commutativity assume $x \le y$. Since $\theta : [0, z] \to [z, 1]$ is continuous with $\theta(0) = 1$ and $\theta(z) = z$, the intermediate value theorem yields $u, v \in [0, z]$ with $\theta(u) = x$ and $\theta(v) = y$. Using Step~2 and $e = 1 + 1 \ge z$,
+\[
+x + y = x + (v + 1) = (x + v) + 1 = \min(x, \theta(v)) + 1 = \min(x, y) + 1 = x + 1,
+\]
+
+and $x + 1 = (u + 1) + 1 = u + (1 + 1) = u + e = \min(e, \theta(u)) = \min(e, x) = \min(e, x, y)$. This establishes all six formulas of Theorem~1.2.
+\end{itemize}
+
+\emph{Sufficiency in (1).} Let $D = (z, e, \theta, M)$ be a three-zone datum, and define $+, \cdot$ on $[0, 1]$ by the piecewise formulas of Theorem~1.2. Note first that the branches agree on every overlap: if $x \le z$ and $y = z$, then $\max(x, z) = z = \min(z, \theta(x))$ (as $\theta(x) \ge z$); if $x = z$ and $y \ge z$, then $\min(y, \theta(z)) = \min(y, z) = z = \min(e, z, y)$ (as $e \ge z$); and if $x \le z$ and $y = z$, then $M(x, z) = x = \min(x, z)$. By the pasting lemma on closed rectangles covering $[0, 1]^2$, $+, \cdot \in \mathcal{O}([0, 1])$.
+
+For $\cdot$: $M$ is automatically commutative (since $\rho_{0, z \ast} M$ is an $I$-semigroup on $[0, z]$, Theorem~3.3) and satisfies $M(x, y) \le \min(x, y) \le z$, with unit $z$ and zero $0$. Clearly $\cdot$ is commutative with identity $1$ and absorbing element $0$. For associativity $(xy)w = x(yw)$, if $x, y, w \le z$ this is associativity of $M$; if $x, y \le z \le w$ then $xy \le z \le w$ gives $(xy)w = xy = x \cdot \min(y, w) = x(yw)$; if $x \le z \le y, w$ then both sides equal $x$; and if $x, y, w \ge z$ both sides equal $\min(x, y, w)$.
+
+For $+$: commutativity is immediate, and for $x \le z$ we have $0 + x = \max(0, x) = x$, while for $x \ge z$ we have $0 + x = \min(x, \theta(0)) = \min(x, 1) = x$, so $0$ is the additive identity. To check associativity $(x + y) + w = x + (y + w)$, note that each of the four cases below determines all others by commutativity (and that $\theta$ being antitone gives $\theta(\max(a, b)) = \min(\theta(a), \theta(b))$ for $a, b \in [0, z]$):
+\begin{itemize}[leftmargin=1.6em]
+\item $x, y, w \le z$: both sides equal $\max(x, y, w)$.
+\item $x, y \le z \le w$: we have $x + y = \max(x, y) \le z$ and $y + w = \min(w, \theta(y)) \ge z$, so $(x + y) + w = \min(w, \theta(\max(x, y))) = \min(w, \theta(x), \theta(y)) = \min(\min(w, \theta(y)), \theta(x)) = x + (y + w)$.
+\item $x \le z \le y, w$: we have $x + y = \min(y, \theta(x)) \ge z$ and $y + w = \min(e, y, w) \ge z$, so $(x + y) + w = \min(e, y, \theta(x), w)$ while $x + (y + w) = \min(e, y, w, \theta(x))$, which are equal.
+\item $x, y, w \ge z$: both sides equal $\min(e, x, y, w)$ (as $\min(e, \min(e, x, y), w) = \min(e, x, y, w)$).
+\end{itemize}
+
+For distributivity $w(x + y) = wx + wy$ (right distributivity follows by commutativity of $\cdot$), observe that $M$ is bi-monotone on $[0, z]$, so $M(w, \max(x, y)) = \max(M(w, x), M(w, y))$ for $w, x, y \le z$, and split into two cases:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Case~A: $w \le z$.} Then $wx \le w \le z$ and $wy \le w \le z$, so $wx + wy = \max(wx, wy)$. If $x, y \le z$, then $w(x + y) = M(w, \max(x, y)) = \max(M(w, x), M(w, y)) = wx + wy$. If $x \le z \le y$, then $x + y \ge z \ge w$, so $w(x + y) = \min(w, x + y) = w$, while $wy = \min(w, y) = w \ge wx$, giving $\max(wx, wy) = w$. The case $y \le z \le x$ is symmetric, and if $x, y \ge z$ then $x + y \ge z \ge w$, so $w(x + y) = w = \max(w, w) = wx + wy$.
+\item \emph{Case~B: $w \ge z$.} Then $wu = \min(w, u)$ for all $u \in [0, 1]$. If $x, y \le z$, then $x + y = \max(x, y) \le z \le w$, so $w(x + y) = \max(x, y) = wx + wy$. If $x \le z \le y$, then $x + y = \min(y, \theta(x)) \ge z$, $wx = x \le z$, and $wy = \min(w, y) \ge z$, so $w(x + y) = \min(w, y, \theta(x)) = \min(\min(w, y), \theta(x)) = wx + wy$. The case $y \le z \le x$ is symmetric. If $x, y \ge z$, then $x + y = \min(e, x, y) \ge z$ and $wx = \min(w, x) \ge z$, $wy = \min(w, y) \ge z$, so $w(x + y) = \min(w, e, x, y) = \min(e, \min(w, x), \min(w, y)) = wx + wy$.
+\end{itemize}
+
+Thus $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$.
+
+\emph{Proof of (2), (3), and (4).} If $D = (z, e, \theta, M)$ realizes $(+, \cdot)$, then $z + x = z$ for all $x$ (as $\max(z, x) = z$ for $x \le z$ and $\min(x, \theta(z)) = \min(x, z) = z$ for $x \ge z$), uniquely determining $z$; $1 + 1 = \min(e, 1, 1) = e$, uniquely determining $e$; $x + 1 = \min(1, \theta(x)) = \theta(x)$ for $x \in [0, z]$, uniquely determining $\theta$; and $x \cdot y = M(x, y)$ for $x, y \in [0, z]$, uniquely determining $M$. For (3), if $x \le z$ then $x + x = \max(x, x) = x = \min(e, x)$ (as $x \le z \le e$), while if $x \ge z$ then $x + x = \min(e, x, x) = \min(e, x)$; setting $y = x + x = \min(e, x) \le e$ gives $y + y = \min(e, y) = y$. If $e = 1$ then $\min(1, x) = x$ for all $x$; conversely, $1 + 1 = 1$ yields $e = 1$. For (4), if $x^2 \neq x$ for all $x \in (0, 1)$, then since $z > 0$ and $z^2 = z$ we must have $z = 1$, forcing $e = 1$ and $x + y = \max(x, y)$ on $[0, 1]^2$. Both $\cdot_{\mathrm{std}}$ ($x^2 < x$ on $(0, 1)$) and $\cdot_{\mathrm{Luk}}$ ($\max(0, 2x - 1) < x$ on $(0, 1)$) lie in $\mathcal{T}$ and have no interior idempotents, while $(\max, T) \in \mathcal{S}_{0, 1}([0, 1])$ for every $T \in \mathcal{T}$ via $D = (1, 1, 1, T)$.
+\end{proof}
+
+
+\subsection{The Four Regimes and Isomorphism Criterion}
+
+The threshold inequalities $0 < z \le e \le 1$ split into four mutually exclusive possibilities according to whether $z = 1$ or $z < 1$ and whether $e = 1$ or $e < 1$ (noting that $z = 1$ forces $e = 1$):
+
+\[
+\mathcal{R}_{\mathrm{I}} : z = e = 1, \qquad \mathcal{R}_{\mathrm{II}} : 0 < z < e = 1, \qquad \mathcal{R}_{\mathrm{III}} : 0 < z = e < 1, \qquad \mathcal{R}_{\mathrm{IV}} : 0 < z < e < 1.
+\]
+Intrinsically (without naming $D$), $\mathcal{R}_{\mathrm{I}}$ is defined by $1$ being additively absorbing and $1 + 1 = 1$; $\mathcal{R}_{\mathrm{II}}$ by $z < 1$ and $1 + 1 = 1$; $\mathcal{R}_{\mathrm{III}}$ by $1 + 1$ being additively absorbing with $1 + 1 < 1$; and $\mathcal{R}_{\mathrm{IV}}$ by $z < 1 + 1 < 1$. Table~2 records the four regimes, their algebraic signatures, and explicit witnesses on $[0, 1]$.
+
+
+\begin{table}[htbp]
+\centering
+\caption{The four regimes of $\mathcal{S}_{0, 1}([0, 1])$ under the three-zone classification.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}l>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Regime & Thresholds & $x + x = x$ & Upper addition on $[z, 1]^2$ & Explicit witness $(z, e, \theta, M)$ \\
+\midrule
+$\mathcal{R}_{\mathrm{I}}$ & $z = e = 1$ & yes & trivial ($\{1\}$) & $(1, 1, \theta \equiv 1, T)$, $T \in \{\min, \cdot_{\mathrm{std}}, \cdot_{\mathrm{Luk}}\}$ \\
+$\mathcal{R}_{\mathrm{II}}$ & $0 < z < e = 1$ & yes & $\min(x, y)$ & $(1/2, 1, 1 - x, \min)$ or $M(x, y) = 2xy$ \\
+$\mathcal{R}_{\mathrm{III}}$ & $0 < z = e < 1$ & no & constant $z$ & $(1/2, 1/2, 1 - x, \min)$ or $M(x, y) = 2xy$ \\
+$\mathcal{R}_{\mathrm{IV}}$ & $0 < z < e < 1$ & no & $\min(e, x, y)$ & $(1/3, 2/3, 1 - 2x, \min)$ or $M(x, y) = 3xy$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{namedstmt}[{Four-regime partition and semiring isomorphism criterion}]{Theorem 4.3}
+The four regimes $\mathcal{R}_{\mathrm{I}}$, $\mathcal{R}_{\mathrm{II}}$, $\mathcal{R}_{\mathrm{III}}$, and $\mathcal{R}_{\mathrm{IV}}$ are non-empty, pairwise disjoint, and partition $\mathcal{S}_{0, 1}([0, 1])$, and $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$ is the additively idempotent locus $\{(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1]) : \allowbreak x + x = x \text{ for all } x \in [0, 1]\}$. If $D_i = (z_i, e_i, \theta_i, M_i)$ realizes $(+_i, \cdot_i) \in \mathcal{S}_{0, 1}([0, 1])$ for $i = 1, 2$, then $(+_1, \cdot_1)$ and $(+_2, \cdot_2)$ are topologically isomorphic if and only if there exists a strictly increasing $\varphi \in \mathrm{Homeo}([0, 1])$ fixing $0$ and $1$ such that $\varphi(z_1) = z_2$, $\varphi(e_1) = e_2$, $\varphi(\theta_1(x)) = \allowbreak \theta_2(\varphi(x))$ for all $x \in [0, z_1]$, and $\varphi(M_1(x, y)) = \allowbreak M_2(\varphi(x), \varphi(y))$ for all $x, y \in [0, z_1]$.
+\end{namedstmt}
+
+\begin{proof}
+By Theorem~4.2(1)--(2), each $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$ has a unique threshold pair $(z, e)$ with $0 < z \le e \le 1$, which falls into exactly one of the four regimes, and by Theorem~4.2(3) additive idempotency holds if and only if $e = 1$, i.e., $(+, \cdot) \in \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$. Each witness in Table~2 satisfies the axioms of a three-zone datum (for instance in $\mathcal{R}_{\mathrm{IV}}$, $0 < 1/3 < 2/3 < 1$, $\theta(x) = 1 - 2x$ is continuous and antitone on $[0, 1/3]$ with $\theta(0) = 1$ and $\theta(1/3) = 1/3$, and $\min$ has unit $1/3$ and zero $0$ on $[0, 1/3]$), proving non-emptiness of all four regimes.
+
+For the isomorphism criterion, if $\varphi \in \mathrm{Homeo}([0, 1])$ satisfies $\varphi_\ast +_1 = +_2$ and $\varphi_\ast \cdot_1 = \cdot_2$, then $\varphi$ preserves the unique additive unit $0$ and multiplicative unit $1$, hence is strictly increasing, preserves the unique additive absorbing element ($\varphi(z_1) = z_2$), and yields $\varphi(e_1) = \varphi(1 +_1 1) = 1 +_2 1 = e_2$, $\varphi(\theta_1(x)) = \varphi(x +_1 1) = \varphi(x) +_2 1 = \theta_2(\varphi(x))$ on $[0, z_1]$, and $\varphi(M_1(x, y)) = \varphi(x \cdot_1 y) = \varphi(x) \cdot_2 \varphi(y) = M_2(\varphi(x), \varphi(y))$ on $[0, z_1]^2$. Conversely, any strictly increasing $\varphi \in \mathrm{Homeo}([0, 1])$ obeying these conditions preserves $\max$, $\min$, and the zone membership $x \le z_1 \leftrightarrow \varphi(x) \le z_2$, so applying $\varphi$ to each branch of Theorem~1.2 yields $\varphi(x +_1 y) = \varphi(x) +_2 \varphi(y)$ and $\varphi(x \cdot_1 y) = \varphi(x) \cdot_2 \varphi(y)$ for all $x, y \in [0, 1]$.
+\end{proof}
+
+
+\section{Compact-Open Moduli Spaces, Strong Deformation Retractions, and Hilbert-Cube Embeddings}
+
+
+\subsection{Closedness, Clopen Splitting, and Endpoint Symmetries}
+
+For a subset $S$ of a metric space $(X, d)$ and a basepoint $x_0 \in S$, we say that $S$ admits a \emph{$1$-Lipschitz strong deformation retraction} onto $\{x_0\}$ if there exists a map $H : X \times [0, 1] \to X$, continuous on $S \times [0, 1]$, such that $H(x, s) \in S$, $H(x, 0) = x_0$, $H(x, 1) = x$, $H(x_0, s) = x_0$, and $d(H(x, s), H(y, s)) \le d(x, y)$ for all $x, y \in S$ and $s \in [0, 1]$. Any such $S$ is non-empty and path-connected (hence connected), and if a metric space $T = A \cup B$ is the union of two disjoint closed subsets $A, B$ admitting $1$-Lipschitz strong deformation retractions onto $\{a_0\}$ and $\{b_0\}$, then $A$ and $B$ are clopen in $T$ and $T$ is homotopy equivalent to the discrete two-point space $\{0, 1\}$ via the projection $f : T \to \{0, 1\}$ ($f|_A = 0$, $f|_B = 1$), the inclusion $g(0) = a_0$, $g(1) = b_0$ (satisfying $f(g(c)) = c$), and the pasted homotopy $H_T : T \times [0, 1] \to T$ linking $g \circ f$ at $s = 0$ to $\mathrm{id}_T$ at $s = 1$.
+
+Moreover, for any $a < b$, the affine conjugation $\alpha_{a, b \ast}^{-1} : \mathcal{O}([0, 1]) \to \mathcal{O}([a, b])$ sends $\max$ to $\max$, $\min$ to $\min$, and scales uniform distances by the positive constant $b - a$:
+
+\[
+d(\alpha_{a, b \ast}^{-1} u, \alpha_{a, b \ast}^{-1} v) = (b - a)\, d(u, v),
+\]
+so conjugating a $1$-Lipschitz strong deformation retraction on $[0, 1]$ preserves the $1$-Lipschitz inequality identically. Likewise, the reflection conjugation $\rho_{a, b \ast} : \mathcal{O}([a, b]) \to \mathcal{O}([a, b])$ is an involutive isometry swapping $\max$ and $\min$, swapping $\mathcal{M}_a([a, b])$ with $\mathcal{M}_b([a, b])$ (and $\mathcal{M}_a^{\mathrm{comm}}$ with $\mathcal{M}_b^{\mathrm{comm}}$), and inducing on $\mathcal{O}([a, b])^2$ the involutive isometry $R(+, \cdot) = (\rho_{a, b \ast} +, \rho_{a, b \ast} \cdot)$ swapping $\mathcal{S}_{a, b}([a, b])$ with $\mathcal{S}_{b, a}([a, b])$.
+
+For every fixed $u \in [a, b]$, $\mathcal{M}_u([a, b])$ is closed in $\mathcal{O}([a, b])$ as an intersection of closed pointwise-equality loci: the unit equations $m(u, x) = x$ and $m(x, u) = x$ and the associativity equations $m(m(x, y), w) = m(x, m(y, w))$, noting that $(m, x, y) \mapsto m(x, y)$ is continuous in the uniform topology; intersecting further with the closed commutativity equations $m(x, y) = m(y, x)$ shows that $\mathcal{M}_u^{\mathrm{comm}}([a, b])$ is closed, and likewise $\mathcal{S}_{z, u}([a, b])$ and $\mathcal{B}_{z, u}([a, b])$ are closed in $\mathcal{O}([a, b])^2$. By uniqueness of identities (Theorem~2.1), distinct prescribed units give pairwise disjoint loci.
+
+
+\subsection{Upper-Interval Rescaling on the Monoid Moduli Space}
+
+
+\begin{namedstmt}[{Homotopy type and non-convexity of the monoid moduli spaces}]{Theorem 5.1}
+Let $a < b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The spaces $\mathcal{M}([a, b]) = \mathcal{M}_a([a, b]) \sqcup \mathcal{M}_b([a, b])$ and $\mathcal{M}^{\mathrm{comm}}([a, b]) = \mathcal{M}_a^{\mathrm{comm}}([a, b]) \sqcup \mathcal{M}_b^{\mathrm{comm}}([a, b])$ are closed, each splits into two disjoint closed connected components swapped by the reflection isometry $\rho_{a, b \ast}$, $\mathcal{M}_a([a, b])$ and $\mathcal{M}_a^{\mathrm{comm}}([a, b])$ admit $1$-Lipschitz strong deformation retractions onto $\{\max\}$, $\mathcal{M}_b([a, b])$ and $\mathcal{M}_b^{\mathrm{comm}}([a, b])$ admit $1$-Lipschitz strong deformation retractions onto $\{\min\}$, and both $\mathcal{M}([a, b])$ and $\mathcal{M}^{\mathrm{comm}}([a, b])$ are homotopy equivalent to $\{0, 1\}$.
+\item On $[0, 1]$, the same $1$-Lipschitz strong deformation retraction preserves $\mathcal{I}$ and the commutative band locus $\{m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1]) : \forall x,\, m(x, x) = x\}$.
+\item The pointwise midpoint $\mu = (\max + (+_{\mathrm{nil}}))/2 \in \mathcal{O}([0, 1])$ of $\max, +_{\mathrm{nil}} \in \mathcal{I}$ does not belong to $\mathcal{M}([0, 1])$; hence none of $\mathcal{I}$, $\mathcal{M}_0^{\mathrm{comm}}([0, 1])$, $\mathcal{M}_0([0, 1])$, $\mathcal{M}^{\mathrm{comm}}([0, 1])$, or $\mathcal{M}([0, 1])$ is convex.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1)--(2) By Theorem~2.1 and the affine and reflection reductions of Section~5.1, it suffices to construct a $1$-Lipschitz strong deformation retraction $H_{\mathrm{mon}}$ on $\mathcal{M}_0([0, 1])$ onto $\{\max\}$ that preserves commutativity, absorption at $1$, and idempotency. For $m \in \mathcal{M}_0([0, 1])$, $s \in [0, 1]$, and $x, y \in [0, 1]$, define
+\[
+H_{\mathrm{mon}}(m, s)(x, y) = \begin{cases} \max(x, y), & \min(x, y) \le 1 - s, \\ (1 - s) + s\, m\left(\dfrac{x - (1 - s)}{s}, \dfrac{y - (1 - s)}{s}\right), & \min(x, y) > 1 - s \text{ (so } s > 0\text{)}. \end{cases}
+\]
+
+(Outside $\mathcal{M}_0([0, 1])$, set $H_{\mathrm{mon}}(m, s) = \max$.) Notice first that no commutativity or monotonicity of $m$ is needed for continuity in $(x, y)$: when $s > 0$ and $\min(x, y) = 1 - s$, at least one of $(x - (1 - s))/s$ and $(y - (1 - s))/s$ vanishes while the other equals $(\max(x, y) - (1 - s))/s \in [0, 1]$, so the two-sided unit law $m(0, u) = m(u, 0) = u$ evaluates the second branch to $(1 - s) + s \cdot (\max(x, y) - (1 - s))/s = \max(x, y)$. Moreover, whenever $\min(x, y) \ge 1 - s$, the second branch lies in $[1 - s, 1]$ because $m$ takes values in $[0, 1]$. Thus $H_{\mathrm{mon}}(m, s) \in \mathcal{O}([0, 1])$, with $H_{\mathrm{mon}}(m, 0) = \max$, $H_{\mathrm{mon}}(m, 1) = m$, and $H_{\mathrm{mon}}(\max, s) = \max$ (as $(1 - s) + s \max((x - (1 - s))/s, (y - (1 - s))/s) = \max(x, y)$).
+
+For the metric estimates, take $m_1, m_2 \in \mathcal{M}_0([0, 1])$ and $s \in [0, 1]$. At every $(x, y) \in [0, 1]^2$, if $\min(x, y) \le 1 - s$ then $|H_{\mathrm{mon}}(m_1, s)(x, y) - H_{\mathrm{mon}}(m_2, s)(x, y)| = 0$, whereas if $\min(x, y) > 1 - s$ then the difference equals $s |m_1(u, v) - m_2(u, v)| \le s\, d(m_1, m_2)$ for $u = (x - (1 - s))/s$, $v = (y - (1 - s))/s$. Hence
+\[
+d(H_{\mathrm{mon}}(m_1, s), H_{\mathrm{mon}}(m_2, s)) \le s\, d(m_1, m_2) \le d(m_1, m_2),
+\]
+
+and similarly $d(H_{\mathrm{mon}}(m, s), \max) \le s$ (since both $H_{\mathrm{mon}}(m, s)(x, y)$ and $\max(x, y)$ lie in $[1 - s, 1]$ when $\min(x, y) > 1 - s$, and agree otherwise). Joint continuity of $H_{\mathrm{mon}}$ on $\mathcal{M}_0([0, 1]) \times [0, 1]$ follows immediately: at $(m_0, 0)$, $d(H_{\mathrm{mon}}(m, s), \max) \le s \to 0$; at $(m_0, s_0)$ with $s_0 > 0$, the formula $(s, x, y) \mapsto H_{\mathrm{mon}}(m_0, s)(x, y)$ is jointly continuous on $(0, 1] \times [0, 1]^2$ (hence uniformly continuous in $s$ near $s_0$ by compactness of $[0, 1]^2$), and the triangle inequality $d(H_{\mathrm{mon}}(m, s), H_{\mathrm{mon}}(m_0, s_0)) \le d(m, m_0) + d(H_{\mathrm{mon}}(m_0, s), H_{\mathrm{mon}}(m_0, s_0))$ gives continuity.
+
+To verify $H_{\mathrm{mon}}(m, s) \in \mathcal{M}_0([0, 1])$, write $x \star y = H_{\mathrm{mon}}(m, s)(x, y)$ for $s \in (0, 1]$ (the case $s = 0$ being $\max \in \mathcal{I}$). Since $\min(0, x) = 0 \le 1 - s$, we have $0 \star x = \max(0, x) = x = x \star 0$. For associativity $(x \star y) \star w = x \star (y \star w)$, let $\tau(t) = (t - (1 - s))/s$ for $t \in [1 - s, 1]$ (with inverse $\tau^{-1}(u) = (1 - s) + su$): if $x, y, w \ge 1 - s$, then $x \star y, y \star w \in [1 - s, 1]$ and both sides equal $\tau^{-1}(m(m(\tau(x), \tau(y)), \tau(w))) = \tau^{-1}(m(\tau(x), m(\tau(y), \tau(w))))$; if one coordinate is at most $1 - s$ and the other two are at least $1 - s$, say $x \le 1 - s \le y, w$, then $x \star y = y$ and $y \star w \ge 1 - s \ge x$, so both sides equal $y \star w$ (and symmetrically both equal $x \star w$ when $y \le 1 - s \le x, w$, or $x \star y$ when $w \le 1 - s \le x, y$); if two coordinates are at most $1 - s$ and one is at least $1 - s$, both sides equal that largest coordinate; and if $x, y, w \le 1 - s$, both sides equal $\max(x, y, w)$. Commutativity, absorption at $1$ ($\tau(1) = 1$, giving $\tau^{-1}(m(1, u)) = \tau^{-1}(1) = 1$ for $u \in [0, 1]$, and $\max(1, x) = 1$ for $x \le 1 - s$), and idempotency ($\tau^{-1}(m(\tau(x), \tau(x))) = \tau^{-1}(\tau(x)) = x$) are each preserved directly.
+
+(3) Set $\mu(x, y) = (\max(x, y) + \min(1, x + y))/2$. Evaluating at $(1/3, 1/3, 2/3)$ gives $\mu(1/3, 1/3) = (1/3 + 2/3)/2 = 1/2$ and $\mu(1/3, 2/3) = (2/3 + 1)/2 = 5/6$, whence
+\begin{align*}
+\mu(\mu(1/3, 1/3), 2/3) &= \mu(1/2, 2/3) = \frac{2/3 + 1}{2} = \frac{5}{6}, \\
+\mu(1/3, \mu(1/3, 2/3)) &= \mu(1/3, 5/6) = \frac{5/6 + 1}{2} = \frac{11}{12} \neq \frac{5}{6}.
+\end{align*}
+
+Thus $\mu$ fails associativity and cannot belong to $\mathcal{M}([0, 1])$.
+\end{proof}
+
+
+\subsection{Simultaneous Upper-Interval Rescaling on the Semiring Moduli Space}
+
+
+\begin{namedstmt}[{Homotopy type of the semiring moduli spaces}]{Theorem 5.2}
+Let $a < b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The unquotiented semiring moduli space $\mathcal{S}([a, b]) = \mathcal{S}^{\mathrm{comm}}([a, b])$ is closed in $\mathcal{O}([a, b])^2$, splits into two disjoint closed connected components $\mathcal{S}_{a, b}([a, b]) \sqcup \mathcal{S}_{b, a}([a, b])$ swapped by the reflection isometry $R$, admits $1$-Lipschitz strong deformation retractions of $\mathcal{S}_{a, b}([a, b])$ onto $\{(\max, \min)\}$ and of $\mathcal{S}_{b, a}([a, b])$ onto $\{(\min, \max)\}$, and is homotopy equivalent to $\{0, 1\}$.
+\item On $[0, 1]$, the same $1$-Lipschitz strong deformation retraction preserves $\mathcal{R}_{\mathrm{I}}$, $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$, $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}$, and $\{(+, \min) \in \mathcal{S}_{0, 1}([0, 1])\}$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+By Theorem~4.1(1) and Section~5.1, it suffices to handle $\mathcal{S}_{0, 1}([0, 1])$. Notice that for a multiplicative operation $\cdot \in \mathcal{T}$ (unit $1$, absorbing zero $0$), we may rescale onto the \emph{same} upper subinterval $[1 - s, 1]$ as $H_{\mathrm{mon}}$ by defining, for $s \in [0, 1]$ and $x, y \in [0, 1]$,
+\[
+H_{\mathrm{mul}}(\cdot, s)(x, y) = \begin{cases} \min(x, y), & \min(x, y) \le 1 - s, \\ (1 - s) + s\, \left(\dfrac{x - (1 - s)}{s} \cdot \dfrac{y - (1 - s)}{s}\right), & \min(x, y) > 1 - s \text{ (so } s > 0\text{)}, \end{cases}
+\]
+
+and setting $H_{\mathrm{mul}}(\cdot, s) = \min$ when $0$ is not absorbing for $\cdot$. When $s > 0$ and $\min(x, y) = 1 - s$, at least one rescaled coordinate is $0$, and $0$ being absorbing for $\cdot$ makes the second branch $(1 - s) + s \cdot 0 = 1 - s = \min(x, y)$, ensuring continuity in $(x, y)$. Just as in Theorem~5.1, $H_{\mathrm{mul}}(\cdot, 0) = \min$, $H_{\mathrm{mul}}(\cdot, 1) = \cdot$, $H_{\mathrm{mul}}(\min, s) = \min$, $d(H_{\mathrm{mul}}(\cdot, s), \min) \le s$, $d(H_{\mathrm{mul}}(\cdot_1, s), H_{\mathrm{mul}}(\cdot_2, s)) \le s\, d(\cdot_1, \cdot_2)$, and $H_{\mathrm{mul}}$ is jointly continuous on $\mathcal{T} \times [0, 1]$.
+
+Set $H_{\mathrm{sr}}((+, \cdot), s) = (H_{\mathrm{mon}}(+, s), H_{\mathrm{mul}}(\cdot, s))$. Then $H_{\mathrm{sr}}$ is continuous on $\mathcal{S}_{0, 1}([0, 1]) \times [0, 1]$, $1$-Lipschitz in the product max metric, connects $(\max, \min)$ at $s = 0$ to $(+, \cdot)$ at $s = 1$, and fixes $(\max, \min)$. For $s = 0$, $(\max, \min) \in \mathcal{R}_{\mathrm{I}}$ belongs to all listed strata. For $s \in (0, 1]$ and $(+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$ with three-zone datum $D = (z, e, \theta, M)$, a direct branch check shows that $(+_s, \cdot_s) = H_{\mathrm{sr}}((+, \cdot), s)$ is realized by the rescaled three-zone datum $D_s = (z_s, e_s, \theta_s, M_s)$ with
+\[
+z_s = (1 - s) + sz, \qquad e_s = (1 - s) + se,
+\]
+\[
+\theta_s(x) = \begin{cases} 1, & 0 \le x \le 1 - s, \\ (1 - s) + s\, \theta\left(\dfrac{x - (1 - s)}{s}\right), & 1 - s \le x \le z_s, \end{cases}
+\]
+\[
+M_s(x, y) = \begin{cases} \min(x, y), & \min(x, y) \le 1 - s, \\ (1 - s) + s\, M\left(\dfrac{x - (1 - s)}{s}, \dfrac{y - (1 - s)}{s}\right), & 1 - s < \min(x, y) \text{ and } \max(x, y) \le z_s. \end{cases}
+\]
+
+Indeed $0 < z_s \le e_s \le 1$ (as $s > 0$ and $0 < z \le e \le 1$), $\theta_s : [0, z_s] \to [z_s, 1]$ is continuous and antitone (agreeing with $1$ at $x = 1 - s$ since $\theta(0) = 1$) with $\theta_s(0) = 1$ and $\theta_s(z_s) = z_s$, and $M_s$ is a continuous $t$-norm on $[0, z_s]$ with identity $z_s$ and zero $0$, so $(+_s, \cdot_s) \in \mathcal{S}_{0, 1}([0, 1])$ by Theorem~4.2(1). Furthermore, $z = 1$ implies $z_s = 1$ (preserving $\mathcal{R}_{\mathrm{I}}$), $e = 1$ implies $e_s = 1$ (preserving $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$), $z = e$ implies $z_s = e_s$ (preserving $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}$), and $\cdot = \min$ implies $H_{\mathrm{mul}}(\min, s) = \min$ (preserving $\{(+, \min) \in \mathcal{S}_{0, 1}([0, 1])\}$).
+\end{proof}
+
+
+\subsection{Infinite-Dimensional Geometry: Hilbert-Cube Embeddings}
+
+
+\begin{namedstmt}[{Hilbert-cube embeddings into $\mathcal{I}$ and $\mathcal{R}_{\mathrm{I}}$}]{Proposition 5.3}
+There exist topological embeddings $\Phi : [0, 1]^{\mathbb{N}} \to \mathcal{O}([0, 1])$ and $\Psi : [0, 1]^{\mathbb{N}} \to \mathcal{O}([0, 1])^2$ (with $[0, 1]^{\mathbb{N}}$ carrying the product topology) such that $\Phi(t) \in \mathcal{I}$ and $\Psi(t) \in \mathcal{R}_{\mathrm{I}}$ for all $t \in [0, 1]^{\mathbb{N}}$, and for all $t, t' \in [0, 1]^{\mathbb{N}}$,
+\[
+d(\Phi(t), \Phi(t')) = d(\Psi(t), \Psi(t')) = \sup_{k \ge 0} \frac{|t_k - t'_k|}{2^{k+2}}.
+\]
+\end{namedstmt}
+
+\begin{proof}
+For each $k \in \mathbb{N}$, set $a_k = 1 - 2^{-k}$, so $a_{k+1} - a_k = 2^{-(k+1)} = 2 / 2^{k+2}$. Given $t = (t_k)_{k \ge 0} \in [0, 1]^{\mathbb{N}}$, set $c_k(t) = a_k + t_k / 2^{k+2} \in [a_k, a_k + 2^{-(k+2)}] \subset [a_k, a_{k+1})$, noting $a_{k+1} - c_k(t) \ge 2^{-(k+2)}$, and define
+\[
+E_t = \{1\} \cup \bigcup_{k=0}^\infty [a_k, c_k(t)] \subseteq [0, 1].
+\]
+
+Because the intervals $[a_k, c_k(t)]$ are pairwise disjoint and accumulate solely at $1 \in E_t$, $E_t$ is closed with $0 = a_0 \in E_t$ and $1 \in E_t$, and its complementary gaps are precisely $(c_k(t), a_{k+1})$ for $k \in \mathbb{N}$. Let $\Phi(t) \in \mathcal{I}$ be the ordinal sum of Theorem~3.3 with idempotent set $E_t$ and all gaps nilpotent ($\nu \equiv 1$). Explicitly, $\Phi(t)(x, y) = \max(x, y)$ if some $a_k$ separates $x$ and $y$ (or $x = y = 1$), while for $x, y \in [a_k, a_{k+1}]$ one has
+\[
+\Phi(t)(x, y) = \max\bigl(\max(x, y),\, \min(a_{k+1}, x + y - c_k(t))\bigr),
+\]
+
+since for $\min(x, y) \le c_k(t)$ one has $x + y - c_k(t) \le \max(x, y)$, and for $x, y \in [c_k(t), a_{k+1}]$ the affine-rescaled $+_{\mathrm{nil}}$ equals $c_k(t) + \min(a_{k+1} - c_k(t), (x - c_k(t)) + (y - c_k(t))) = \min(a_{k+1}, x + y - c_k(t)) \ge \max(x, y)$.
+
+Given $t, t' \in [0, 1]^{\mathbb{N}}$, the operators $u \mapsto \max(A, u)$ and $u \mapsto \min(B, u)$ are $1$-Lipschitz on $\mathbb{R}$, so on every square $[a_k, a_{k+1}]^2$ we have $|\Phi(t)(x, y) - \Phi(t')(x, y)| \le |c_k(t) - c_k(t')| = |t_k - t'_k|/2^{k+2}$, while outside $\bigcup_{k \ge 0} [a_k, a_{k+1}]^2$ both operations equal $\max(x, y)$. Thus $d(\Phi(t), \Phi(t')) \le \sup_{k \ge 0} |t_k - t'_k|/2^{k+2}$. For the reverse inequality, fix $k \in \mathbb{N}$ and assume without loss of generality that $t_k \le t'_k$, so $c_k(t) \le c_k(t')$ and $c_k(t') - c_k(t) \le 2^{-(k+2)} \le a_{k+1} - c_k(t')$. Evaluating at $x = y = c_k(t') \in [a_k, a_{k+1}]$ gives $\Phi(t')(x, x) = c_k(t')$ (since $c_k(t') \in E_{t'}$) and $2 c_k(t') - c_k(t) = c_k(t') + (c_k(t') - c_k(t)) \in [c_k(t'), a_{k+1}]$, so $\Phi(t)(x, x) = 2 c_k(t') - c_k(t)$ and $|\Phi(t)(x, x) - \Phi(t')(x, x)| = c_k(t') - c_k(t) = |t_k - t'_k|/2^{k+2}$. Taking the supremum over $k$ proves the exact distance formula for $\Phi$.
+
+From the distance formula, $\Phi$ is injective (if $d(\Phi(t), \Phi(t')) = 0$ then $|t_k - t'_k| = 0$ for all $k$) and continuous (given $\varepsilon > 0$, choose $K$ with $2^{-(K+2)} < \varepsilon$; whenever $|t_k - t'_k| < \varepsilon$ for all $k < K$, every term $|t_k - t'_k|/2^{k+2}$ is strictly below $\varepsilon$). Because $[0, 1]^{\mathbb{N}}$ is compact by Tychonoff's theorem and $\mathcal{O}([0, 1])$ is Hausdorff, every continuous injection from $[0, 1]^{\mathbb{N}}$ is a closed topological embedding. Finally, set $\Psi(t) = (\max, \rho_\ast(\Phi(t))) \in \mathcal{R}_{\mathrm{I}}$; since $\rho_\ast$ is an isometry and the first coordinate is constant, $d(\Psi(t), \Psi(t')) = d(\Phi(t), \Phi(t'))$ and $\Psi$ is likewise a topological embedding.
+\end{proof}
+
+
+\section{Power-Addition Degeneration, Orbit-Closure Density, and Diamond Stratification}
+
+
+\subsection{Exact Uniform Distance of Power-Deformed Addition from \texorpdfstring{$\max$}{max}}
+
+For every $\sigma > 0$, define the continuous binary operation $+_\sigma \in \mathcal{O}([0, 1])$ by transporting $(x, y) \mapsto (x^{1/\sigma} + y^{1/\sigma})^\sigma$ on $[0, \infty]$ along the homeomorphism $h(x) = x/(1 + x)$ of Proposition~2.2: explicitly, $u +_\sigma v = 1$ if $u = 1$ or $v = 1$, and for $u, v \in [0, 1)$,
+
+\[
+u +_\sigma v = \frac{z}{1 + z}, \qquad z = \left(\left(\frac{u}{1 - u}\right)^{1/\sigma} + \left(\frac{v}{1 - v}\right)^{1/\sigma}\right)^\sigma.
+\]
+
+\begin{namedstmt}[{Exact distance of $+_\sigma$ from $\max$}]{Proposition 6.1}
+For every $\sigma > 0$, $+_\sigma$ is uniquely determined, belongs to $\mathrm{Orb}(+_{\mathrm{std}})$, and satisfies
+\[
+d(+_\sigma, \max) = \frac{2^{\sigma/2} - 1}{2^{\sigma/2} + 1} = \tanh\left(\frac{\sigma \ln 2}{4}\right),
+\]
+attained uniquely on the diagonal at $u_*(\sigma) = v_*(\sigma) = 1/(1 + 2^{\sigma/2})$. In particular, $+_\sigma \to \max$ uniformly as $\sigma \to 0^+$.
+\end{namedstmt}
+
+\begin{proof}
+Set $p_\sigma : [0, \infty] \to [0, \infty]$, $p_\sigma(x) = x^\sigma$ ($p_\sigma(0) = 0$, $p_\sigma(\infty) = \infty$), a strictly increasing homeomorphism with inverse $p_{1/\sigma}$, and recall $\psi(x) = 1 - e^{-x}$ from Theorem~3.4(2). Then $\varphi_\sigma = h \circ p_\sigma \circ \psi^{-1} \in \mathrm{Homeo}([0, 1])$ satisfies $\varphi_\sigma(0) = 0$, $\varphi_\sigma(1) = 1$, and $\varphi_{\sigma \ast}(+_{\mathrm{std}}) = +_\sigma$, so $+_\sigma \in \mathcal{O}([0, 1])$ and $+_\sigma \in \mathrm{Orb}(+_{\mathrm{std}})$.
+
+To compute $d(+_\sigma, \max)$, fix $u, v \in [0, 1]$; by symmetry assume $u \le v$, so $\max(u, v) = v$. If $v = 1$, then $u +_\sigma 1 = 1 = \max(u, 1)$, and if $u = 0$, then $0 +_\sigma v = v = \max(0, v)$. Assume $0 < u \le v < 1$ and write $x = u/(1 - u)$ and $y = v/(1 - v)$, so $0 < x \le y < \infty$, $v = y/(1 + y)$, and $z = (x^{1/\sigma} + y^{1/\sigma})^\sigma$ satisfies $y \le z \le (2 y^{1/\sigma})^\sigma = 2^\sigma y$. Since $t \mapsto t/(1 + t)$ is strictly increasing on $[0, \infty)$, setting $c = 2^{\sigma/2} > 1$ (so $2^\sigma = c^2$) gives
+\[
+0 \le (u +_\sigma v) - \max(u, v) = \frac{z}{1 + z} - \frac{y}{1 + y} \le \frac{c^2 y}{1 + c^2 y} - \frac{y}{1 + y} = \frac{(c^2 - 1)y}{1 + (c^2 + 1)y + c^2 y^2}.
+\]
+
+By the arithmetic-geometric mean inequality, $1 + c^2 y^2 - 2cy = (1 - cy)^2 \ge 0$, so $1 + (c^2 + 1)y + c^2 y^2 \ge (c + 1)^2 y$, which yields
+\[
+\frac{(c^2 - 1)y}{1 + (c^2 + 1)y + c^2 y^2} \le \frac{c^2 - 1}{(c + 1)^2} = \frac{c - 1}{c + 1} = \frac{2^{\sigma/2} - 1}{2^{\sigma/2} + 1},
+\]
+
+with equality at $x = y = c^{-1} = 2^{-\sigma/2}$, corresponding to $u = v = u_*(\sigma) = 1/(1 + 2^{\sigma/2}) \in (0, 1)$, where $z = c^2 y = c = 2^{\sigma/2}$, $u_* +_\sigma u_* = 2^{\sigma/2}/(1 + 2^{\sigma/2})$, and $(u_* +_\sigma u_*) - u_* = (2^{\sigma/2} - 1)/(2^{\sigma/2} + 1)$. Writing $2^{\sigma/2} = e^{(\sigma \ln 2)/2}$ gives the equivalent form $\tanh((\sigma \ln 2)/4)$. As $\sigma \to 0^+$, $2^{\sigma/2} \to 1$, so $d(+_\sigma, \max) \to 0$.
+\end{proof}
+
+Table~3 illustrates the closed-form uniform distance $d(+_\sigma, \max)$, its diagonal maximizer $u_*(\sigma)$, the value $u_*(\sigma) +_\sigma u_*(\sigma) = 1 - u_*(\sigma)$, and the linear tangent $(\frac{1}{4}\ln 2)\sigma \approx 0.173287\,\sigma$ across seven representative parameters $\sigma > 0$ (all decimals rounded to six decimal places).
+
+
+\begin{table}[htbp]
+\centering
+\caption{Uniform distance $d(+_\sigma, \max)$, diagonal maximizer $u_*(\sigma)$, value $u_*(\sigma) +_\sigma u_*(\sigma)$, and linear tangent $(\frac{1}{4}\ln 2)\sigma$.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$\sigma$ & $u_*(\sigma)$ & $u_* +_\sigma u_*$ & \multicolumn{1}{l}{Exact $d(+_\sigma, \max)$} & Decimal & $(\frac{1}{4}\ln 2)\sigma$ \\
+\midrule
+$4$ & $0.200000$ & $0.800000$ & \multicolumn{1}{l}{$3/5$} & $0.600000$ & $0.693147$ \\
+$2$ & $0.333333$ & $0.666667$ & \multicolumn{1}{l}{$1/3$} & $0.333333$ & $0.346574$ \\
+$1$ & $0.414214$ & $0.585786$ & \multicolumn{1}{l}{$3 - 2\sqrt{2}$} & $0.171573$ & $0.173287$ \\
+$1/2$ & $0.456786$ & $0.543214$ & \multicolumn{1}{l}{$(2^{1/4} - 1)/(2^{1/4} + 1)$} & $0.086427$ & $0.086643$ \\
+$1/4$ & $0.478353$ & $0.521647$ & \multicolumn{1}{l}{$(2^{1/8} - 1)/(2^{1/8} + 1)$} & $0.043295$ & $0.043322$ \\
+$1/10$ & $0.491337$ & $0.508663$ & \multicolumn{1}{l}{$(2^{1/20} - 1)/(2^{1/20} + 1)$} & $0.017327$ & $0.017329$ \\
+$1/100$ & $0.499134$ & $0.500866$ & \multicolumn{1}{l}{$(2^{1/200} - 1)/(2^{1/200} + 1)$} & $0.001733$ & $0.001733$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Universal Orbit-Closure Density in \texorpdfstring{$\mathcal{I}$}{I} and \texorpdfstring{$\mathcal{M}_0^{\mathrm{inv}}([0, 1])$}{M0inv([0, 1])}}
+
+
+\begin{namedstmt}[{Continuity of absorbing elements and monoid orbit closures}]{Theorem 6.2}
+\leavevmode\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The map $z : \mathcal{M}_0^{\mathrm{comm}}([0, 1]) \to [0, 1]$ assigning to each $m$ its unique absorbing element (Theorem~3.5(1)) is $1$-Lipschitz, hence continuous, on $\mathcal{M}_0^{\mathrm{comm}}([0, 1])$.
+\item In $\mathcal{O}([0, 1])$, $\overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})} = \mathcal{I}$; moreover $\max \in \overline{\mathrm{Orb}(m)}$ for every $m \in \mathcal{I}$, and $\mathrm{Orb}(m)$ is closed if and only if $m = \max$.
+\item The involution locus $\mathcal{M}_0^{\mathrm{inv}}([0, 1]) = \{m \in \mathcal{M}_0^{\mathrm{comm}}([0, 1]) : m(1, 1) = 0\}$ is closed and satisfies $d(m_1, m_2) = 1$ for all $m_1 \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ and $m_2 \in \mathcal{I}$. Transporting $s_{\cdot_{\mathrm{std}}}$, $s_{\cdot_{\mathrm{Luk}}}$, and $s_{\min}$ from $[-1, 1]$ to $[0, 1]$ via $\eta(t) = (1 - t)/2$ yields three pairwise non-conjugate operations $s_{\mathrm{std}}, s_{\mathrm{Luk}}, s_{\mathrm{min}} \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ satisfying $\overline{\mathrm{Orb}(s_{\mathrm{std}})} = \overline{\mathrm{Orb}(s_{\mathrm{Luk}})} = \mathcal{M}_0^{\mathrm{inv}}([0, 1])$; for every $m \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$, $\overline{\mathrm{Orb}(m)} \cap \mathrm{Orb}(s_{\mathrm{min}}) \neq \emptyset$, and $\mathrm{Orb}(m)$ is closed if and only if $m \in \mathrm{Orb}(s_{\mathrm{min}})$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) For any $m_1, m_2 \in \mathcal{M}_0^{\mathrm{comm}}([0, 1])$, write $z_i = z(m_i)$. Since $z_1$ is absorbing for $m_1$ and $z_2$ is absorbing for $m_2$, we have $m_1(z_1, z_2) = z_1$ and $m_2(z_1, z_2) = z_2$, whence $|z_1 - z_2| = |m_1(z_1, z_2) - m_2(z_1, z_2)| \le d(m_1, m_2)$.
+
+(2) Because $\mathcal{I}$ is closed in $\mathcal{O}([0, 1])$ and every $\varphi \in \mathrm{Homeo}([0, 1])$ with $\varphi(0) = 0$ also obeys $\varphi(1) = 1$, we have $\overline{\mathrm{Orb}(m_0)} \subseteq \mathcal{I}$ for every $m_0 \in \mathcal{I}$. Also conjugation $\varphi_\ast : \mathcal{O}([0, 1]) \to \mathcal{O}([0, 1])$ is a self-homeomorphism (by uniform continuity of $\varphi$ and $\varphi^{-1}$), so $\varphi_\ast(\overline{\mathrm{Orb}(m_0)}) = \overline{\mathrm{Orb}(m_0)}$ whenever $\varphi(0) = 0$.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Mutual inclusion $+_{\mathrm{nil}} \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$ and $+_{\mathrm{std}} \in \overline{\mathrm{Orb}(+_{\mathrm{nil}})}$.} Given $\delta \in (0, 1)$, define the strictly increasing homeomorphism $f_\delta : [0, \infty] \to [0, 1]$ by $f_\delta(t) = (1 - \delta)t$ on $[0, 1]$, $f_\delta(t) = 1 - \delta/t$ on $[1, \infty)$, and $f_\delta(\infty) = 1$, and let $m_\delta = f_{\delta \ast}(+) \in \mathrm{Orb}(+_{\mathrm{std}})$ (using $([0, \infty], +) \cong ([0, 1], +_{\mathrm{std}})$ from Theorem~3.4(2)). For $u, v \in [0, 1]$, if $u + v \le 1 - \delta$ then $f_\delta^{-1}(u) + f_\delta^{-1}(v) = (u + v)/(1 - \delta) \le 1$, so $m_\delta(u, v) = u + v = u +_{\mathrm{nil}} v$; if $u + v > 1 - \delta$, then $f_\delta^{-1}(u) + f_\delta^{-1}(v) > 1$ (either because $\max(u, v) > 1 - \delta$ or because $u, v \le 1 - \delta$ and $(u + v)/(1 - \delta) > 1$), so both $m_\delta(u, v)$ and $\min(1, u + v)$ lie in $(1 - \delta, 1]$. Hence $d(m_\delta, +_{\mathrm{nil}}) \le \delta$, proving $+_{\mathrm{nil}} \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$. Conversely, given $\delta \in (0, 1)$, set $R = -\ln \delta > 0$ and define $g_\delta \in \mathrm{Homeo}([0, 1])$ by $g_\delta(s) = 1 - e^{-2Rs}$ on $[0, 1/2]$ (so $g_\delta(1/2) = 1 - \delta$) and $g_\delta(s) = (1 - \delta) + 2\delta(s - 1/2)$ on $[1/2, 1]$, and let $n_\delta = g_{\delta \ast}(+_{\mathrm{nil}}) \in \mathrm{Orb}(+_{\mathrm{nil}})$. If $(1 - u)(1 - v) \ge \delta$, then $s = g_\delta^{-1}(u) = -\ln(1 - u)/(2R) \le 1/2$, $t = g_\delta^{-1}(v) \le 1/2$, and $s + t = -\ln((1 - u)(1 - v))/(2R) \le 1/2$, giving $n_\delta(u, v) = 1 - e^{-2R(s+t)} = 1 - (1 - u)(1 - v) = u +_{\mathrm{std}} v$; if $(1 - u)(1 - v) < \delta$, then both $u +_{\mathrm{std}} v$ and $n_\delta(u, v)$ lie in $(1 - \delta, 1]$. Hence $d(n_\delta, +_{\mathrm{std}}) \le \delta$, proving $+_{\mathrm{std}} \in \overline{\mathrm{Orb}(+_{\mathrm{nil}})}$ and therefore $\overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})}$.
+\item \emph{Two-block gluing.} For $c \in (0, 1)$ and $m_1, m_2 \in \mathcal{I}$, let $m_1 \oplus_c m_2 \in \mathcal{I}$ be the operation equal to $\alpha_{0, c \ast}^{-1} m_1$ on $[0, c]^2$, to $\alpha_{c, 1 \ast}^{-1} m_2$ on $[c, 1]^2$, and to $\max$ across $c$. Consider first $B_c = (+_{\mathrm{std}}) \oplus_c (+_{\mathrm{std}})$. For each integer $N \ge 2$, define the strictly increasing homeomorphism $\psi_N : [0, \infty] \to [0, 1]$ by $\psi_N(t) = c(1 - e^{-t})$ on $[0, N]$, $\psi_N(t) = c(1 - e^{-N}) + c e^{-N}(t - N)/(N^2 - N)$ on $[N, N^2]$, $\psi_N(t) = c + (1 - c)(1 - e^{-(t - N^2)/N^3})$ on $[N^2, \infty)$, and $\psi_N(\infty) = 1$. Let $0 \le t_1 \le t_2 < \infty$ and $u_i = \psi_N(t_i)$. If $t_1 + t_2 \le N$, then $\psi_N(t_1 + t_2) = B_c(u_1, u_2)$; if $t_1, t_2 \le N < t_1 + t_2 \le 2N \le N^2$, both values lie in $[c(1 - e^{-N}), c]$; if $t_2 \in (N, N^2]$, then $B_c(u_1, u_2) \in [c(1 - e^{-N}), c]$ while $t_1 + t_2 \in (N, 2N^2]$ gives $\psi_N(t_1 + t_2) \in [c(1 - e^{-N}), c + (1 - c)(1 - e^{-1/N})]$; if $t_1 \le N^2 < t_2$, setting $s_2 = (t_2 - N^2)/N^3$ gives $B_c(u_1, u_2) = u_2$ and $0 \le \psi_N(t_1 + t_2) - u_2 = (1 - c) e^{-s_2}(1 - e^{-t_1/N^3}) \le 1 - e^{-1/N}$; and if $N^2 < t_1 \le t_2$, setting $s_i = (t_i - N^2)/N^3$ gives $0 \le \psi_N(t_1 + t_2) - B_c(u_1, u_2) = (1 - c) e^{-(s_1 + s_2)}(1 - e^{-1/N}) \le 1 - e^{-1/N}$. Thus $d(\psi_{N \ast}(+), B_c) \le e^{-N} + (1 - e^{-1/N}) \to 0$ as $N \to \infty$, so $B_c \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$. Consequently, for \emph{any} $m_1, m_2 \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$, given $\varepsilon > 0$ pick $\varphi_1, \varphi_2 \in \mathrm{Homeo}([0, 1])$ fixing $0, 1$ with $d(\varphi_{i \ast}(+_{\mathrm{std}}), m_i) < \varepsilon$, and glue $\alpha_{0, c}^{-1} \circ \varphi_1 \circ \alpha_{0, c}$ on $[0, c]$ with $\alpha_{c, 1}^{-1} \circ \varphi_2 \circ \alpha_{c, 1}$ on $[c, 1]$ into a single $\varphi \in \mathrm{Homeo}([0, 1])$ fixing $0, c, 1$; then $\varphi_\ast B_c = (\varphi_{1 \ast}(+_{\mathrm{std}})) \oplus_c (\varphi_{2 \ast}(+_{\mathrm{std}})) \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$ satisfies $d(\varphi_\ast B_c, m_1 \oplus_c m_2) < \varepsilon$, proving $m_1 \oplus_c m_2 \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$.
+\item \emph{Approximation of an arbitrary $m \in \mathcal{I}$.} Note $\max \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$ by Proposition~6.1, $+_{\mathrm{std}}, +_{\mathrm{nil}} \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$, and $\overline{\mathrm{Orb}(+_{\mathrm{std}})}$ is invariant under homeomorphic conjugation; by induction on $k \ge 1$ using two-block gluing, every finite ordinal sum over $0 = p_0 < p_1 < \dots < p_k = 1$ whose restriction to each $[p_j, p_{j+1}]$ is conjugate to $\max$, $+_{\mathrm{std}}$, or $+_{\mathrm{nil}}$ lies in $\overline{\mathrm{Orb}(+_{\mathrm{std}})}$. Now let $m \in \mathcal{I}$ and $\varepsilon > 0$. Since pairwise disjoint open intervals in $[0, 1]$ of length at least $\varepsilon$ number at most $\lfloor 1/\varepsilon \rfloor$, listing $\{0, 1\}$ together with both endpoints of every complementary gap $(\alpha, \beta)$ of $E(m)$ having $\beta - \alpha \ge \varepsilon$ produces a finite partition $0 = p_0 < p_1 < \dots < p_k = 1$ contained in $E(m)$. Define $m_\varepsilon \in \mathcal{I}$ to agree with $m$ on $[p_j, p_{j+1}]^2$ whenever $(p_j, p_{j+1})$ is a complementary gap of $E(m)$ (where $m|_{[p_j, p_{j+1}]^2}$ is conjugate to $+_{\mathrm{std}}$ or $+_{\mathrm{nil}}$ by Theorem~3.3), and to equal $\max$ everywhere else. Then $m_\varepsilon \in \overline{\mathrm{Orb}(+_{\mathrm{std}})}$. For any $x, y \in [0, 1]$, if some $p_j$ separates $x$ and $y$, or if $x, y$ lie in a long gap $[p_j, p_{j+1}]$, then $m(x, y) = m_\varepsilon(x, y)$; otherwise $x, y \in [p_j, p_{j+1}]$ where $(p_j, p_{j+1})$ is not a single gap, so either an element of $E(m)$ separates $x$ and $y$ (giving $m(x, y) = \max(x, y) = m_\varepsilon(x, y)$) or $x, y$ lie in a short gap $(\alpha, \beta) \subseteq (p_j, p_{j+1})$ of length $\beta - \alpha < \varepsilon$ (giving $0 \le m(x, y) - \max(x, y) \le \beta - \alpha < \varepsilon$). Hence $d(m, m_\varepsilon) \le \varepsilon$, establishing $\overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})} = \mathcal{I}$.
+\item \emph{Universal sink $\max$ and unique closed orbit.} Let $m \in \mathcal{I}$ and $\varepsilon \in (0, 1)$. Set $e_0 = \inf(E(m) \cap (0, 1]) \in [0, 1]$. If $e_0 = 0$, pick $N > 1/\varepsilon$ and choose strictly increasing idempotents $0 = r_0 < r_1 < \dots < r_N < 1$ in $E(m)$; the piecewise-linear $\varphi \in \mathrm{Homeo}([0, 1])$ sending $r_j \mapsto j(1 - \varepsilon)/N$ ($0 \le j \le N$) and $1 \mapsto 1$ places an idempotent of $\varphi_\ast m$ at every $j(1 - \varepsilon)/N$ and at $1$, so every pair $(x, y)$ either crosses an idempotent or stays within a single subinterval of length at most $\max((1 - \varepsilon)/N, \varepsilon) \le \varepsilon$, giving $d(\varphi_\ast m, \max) \le \varepsilon$. If $e_0 > 0$, then $(0, e_0)$ is a complementary gap of $E(m)$, so $m|_{[0, e_0]^2}$ is conjugate to $+_{\mathrm{std}}$ or $+_{\mathrm{nil}}$; since $\max \in \overline{\mathrm{Orb}(+_{\mathrm{std}})} = \overline{\mathrm{Orb}(+_{\mathrm{nil}})}$, choose a strictly increasing homeomorphism $\psi : [0, e_0] \to [0, 1 - \varepsilon]$ such that $\psi_\ast(m|_{[0, e_0]^2})$ lies within $\varepsilon$ of $\max$ on $[0, 1 - \varepsilon]^2$. If $e_0 = 1$, replace $1 - \varepsilon$ by $1$ directly; if $e_0 < 1$, extend $\psi$ affinely from $[e_0, 1]$ onto $[1 - \varepsilon, 1]$ to get $\varphi \in \mathrm{Homeo}([0, 1])$ with $\varphi(0) = 0$ and $d(\varphi_\ast m, \max) \le \varepsilon$. Thus $\max \in \overline{\mathrm{Orb}(m)}$ for all $m \in \mathcal{I}$. Because every $\varphi \in \mathrm{Homeo}([0, 1])$ with $\varphi(0) = 0$ is strictly increasing and fixes $\max$, $\mathrm{Orb}(\max) = \{\max\}$ is closed; conversely, if $\mathrm{Orb}(m)$ is closed then $\max \in \overline{\mathrm{Orb}(m)} = \mathrm{Orb}(m)$, forcing $m = \max$.
+\end{itemize}
+
+(3) The locus $\mathcal{M}_0^{\mathrm{inv}}([0, 1])$ is the intersection of the closed set $\mathcal{M}_0^{\mathrm{comm}}([0, 1])$ with the closed hyperplane $\{m : m(1, 1) = 0\}$, hence closed. For $m_1 \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ and $m_2 \in \mathcal{I}$, every value lies in $[0, 1]$ so $d(m_1, m_2) \le 1$, while $|m_1(1, 1) - m_2(1, 1)| = |0 - 1| = 1$, yielding $d(m_1, m_2) = 1$. Pairwise non-conjugacy of $s_{\mathrm{std}}, s_{\mathrm{Luk}}, s_{\mathrm{min}}$ follows from Theorems~3.4(2) and 3.5(3). Passing to $\mathcal{T} = \rho_\ast \mathcal{I}$ in (2) shows that $\overline{\mathrm{Orb}(\cdot_{\mathrm{std}})} = \overline{\mathrm{Orb}(\cdot_{\mathrm{Luk}})} = \mathcal{T}$ and $\min \in \overline{\mathrm{Orb}(T)}$ for every $T \in \mathcal{T}$ (using orientation-preserving homeomorphisms of $[0, 1]$). By Theorem~3.5(3), every $m \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ writes as $\Phi_\ast s_T = (\Phi \circ \eta^{-1})_\ast(\eta_\ast s_T)$ for some $T \in \mathcal{T}$ and orientation-preserving $\Phi \circ \eta^{-1} \in \mathrm{Homeo}([0, 1])$ fixing $0$ and $1$. Since the odd extension $\varphi \mapsto \Psi_\varphi(t) = \mathrm{sgn}(t)\, \varphi(|t|)$ preserves the signed construction ($\Psi_{\varphi \ast} s_{T_0} = s_{\varphi_\ast T_0}$) and $d(s_{T_1}, s_{T_2}) = d(T_1, T_2)$, approximating $T$ by $\varphi_\ast(\cdot_{\mathrm{std}})$ (respectively $\varphi_\ast(\cdot_{\mathrm{Luk}})$) and conjugating by $\Phi \circ \eta^{-1}$ proves $m \in \overline{\mathrm{Orb}(s_{\mathrm{std}})}$ (respectively $m \in \overline{\mathrm{Orb}(s_{\mathrm{Luk}})}$), while approximating $\min$ by $\varphi_\ast T$ proves $(\Phi \circ \eta^{-1})_\ast s_{\min} \in \overline{\mathrm{Orb}(m)} \cap \mathrm{Orb}(s_{\mathrm{min}})$. Finally, $\mathrm{Orb}(s_{\min})$ consists precisely of all $m \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ that are idempotent on $[0, z(m)]$ (by Theorem~3.5(3), since $\min$ is the unique idempotent $t$-norm): if $m_n \in \mathrm{Orb}(s_{\min})$ converges uniformly to $m \in \mathcal{O}([0, 1])$, then $m \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ by closedness, $z(m_n) \to z(m)$ by (1), and for every $x \in [0, z(m))$ eventually $x \le z(m_n)$ so $m_n(x, x) = x \to m(x, x)$, extending by continuity to $x = z(m)$ and showing $m \in \mathrm{Orb}(s_{\min})$. Thus $\mathrm{Orb}(s_{\min})$ is closed; and if $m \in \mathcal{M}_0^{\mathrm{inv}}([0, 1])$ has closed orbit, then $\overline{\mathrm{Orb}(m)} = \mathrm{Orb}(m)$ intersects $\mathrm{Orb}(s_{\min})$, forcing $m \in \mathrm{Orb}(s_{\min})$.
+\end{proof}
+
+
+\subsection{Four-Regime Diamond Stratification of \texorpdfstring{$\mathcal{S}_{0, 1}([0, 1])$}{S0,1([0, 1])}}
+
+
+\begin{namedstmt}[{Diamond closure relations and unique closed semiring orbit}]{Theorem 6.3}
+\leavevmode\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The threshold map $\mathrm{inv} : \mathcal{S}_{0, 1}([0, 1]) \to [0, 1]^2$ defined by $\mathrm{inv}(+, \cdot) = (z(+), 1 + 1)$ is continuous on $\mathcal{S}_{0, 1}([0, 1])$.
+\item The four regimes obey the diamond closure laws
+\[
+\overline{\mathcal{R}_{\mathrm{I}}} = \mathcal{R}_{\mathrm{I}} = \overline{\mathrm{Orb}(\max, \cdot_{\mathrm{std}})} = \overline{\mathrm{Orb}(\max, \cdot_{\mathrm{Luk}})},
+\]
+\[
+\overline{\mathcal{R}_{\mathrm{II}}} = \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}, \qquad \overline{\mathcal{R}_{\mathrm{III}}} = \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}, \qquad \overline{\mathcal{R}_{\mathrm{IV}}} = \mathcal{S}_{0, 1}([0, 1]),
+\]
+and $\mathcal{R}_{\mathrm{IV}}$ is relatively open in $\mathcal{S}_{0, 1}([0, 1])$, forming a four-element diamond poset under $A \preceq B \leftrightarrow A \subseteq \overline{B}$ with bottom $\mathcal{R}_{\mathrm{I}}$, incomparable middle strata $\mathcal{R}_{\mathrm{II}}$ and $\mathcal{R}_{\mathrm{III}}$, and dense open top $\mathcal{R}_{\mathrm{IV}}$.
+\item Every $p \in \mathcal{S}_{0, 1}([0, 1])$ satisfies $(\max, \min) \in \overline{\mathrm{Orb}(p)}$, and $\mathrm{Orb}(p)$ is closed if and only if $p = (\max, \min)$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) By Theorem~6.2(1), $(+, \cdot) \mapsto z(+)$ is $1$-Lipschitz on $\mathcal{S}_{0, 1}([0, 1])$, and $(+, \cdot) \mapsto 1 + 1$ is $1$-Lipschitz evaluation at $(1, 1)$.
+
+(2) Since $\mathcal{S}_{0, 1}([0, 1])$ is closed in $\mathcal{O}([0, 1])^2$, continuity of $\mathrm{inv} = (z, e)$ shows that $\mathcal{R}_{\mathrm{I}} = \mathrm{inv}^{-1}(\{(1, 1)\})$, $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}} = \{p \in \mathcal{S}_{0, 1} : e(p) = 1\}$, and $\mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}} = \{p \in \mathcal{S}_{0, 1} : z(p) = e(p)\}$ are all closed in $\mathcal{O}([0, 1])^2$, giving $\overline{\mathcal{R}_{\mathrm{I}}} = \mathcal{R}_{\mathrm{I}}$, $\overline{\mathcal{R}_{\mathrm{II}}} \subseteq \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{II}}$, and $\overline{\mathcal{R}_{\mathrm{III}}} \subseteq \mathcal{R}_{\mathrm{I}} \cup \mathcal{R}_{\mathrm{III}}$. Moreover, extending $\mathrm{inv}$ using the continuous function $z$ on $\mathcal{S}_{0, 1}$, the condition $z(p) < e(p) < 1$ defines an open subset of $\mathcal{S}_{0, 1}([0, 1])$, so $\mathcal{R}_{\mathrm{IV}} = \mathcal{S}_{0, 1}([0, 1]) \cap U$ for an open set $U \subseteq \mathcal{O}([0, 1])^2$.
+
+Every $p \in \mathcal{R}_{\mathrm{I}}$ has the form $(\max, T)$ with $T \in \mathcal{T}$. Since $\varphi_\ast \max = \max$ for every strictly increasing $\varphi \in \mathrm{Homeo}([0, 1])$ fixing $0$ and $1$, and $\overline{\mathrm{Orb}(\cdot_{\mathrm{std}})} = \overline{\mathrm{Orb}(\cdot_{\mathrm{Luk}})} = \mathcal{T}$ by reflection of Theorem~6.2(2), we obtain $\overline{\mathrm{Orb}(\max, \cdot_{\mathrm{std}})} = \overline{\mathrm{Orb}(\max, \cdot_{\mathrm{Luk}})} = \mathcal{R}_{\mathrm{I}}$.
+
+Next, given $(\max, T) \in \mathcal{R}_{\mathrm{I}}$ and $\delta \in (0, 1/2)$, set $z_\delta = 1 - \delta \in (0, 1)$, let $M_\delta$ be $T$ rescaled affinely onto $[0, 1 - \delta]$, and let $\theta_\delta : [0, 1 - \delta] \to [1 - \delta, 1]$ be $\theta_\delta(x) = 1 - \delta x/(1 - \delta)$. Consider the three-zone data $D_\delta^{\mathrm{II}} = (1 - \delta, 1, \theta_\delta, M_\delta)$, $D_\delta^{\mathrm{III}} = (1 - \delta, 1 - \delta, \theta_\delta, M_\delta)$, and $D_\delta^{\mathrm{IV}} = (1 - \delta, 1 - \delta/2, \theta_\delta, M_\delta)$, defining pairs $p_\delta^{\mathrm{II}} \in \mathcal{R}_{\mathrm{II}}$, $p_\delta^{\mathrm{III}} \in \mathcal{R}_{\mathrm{III}}$, and $p_\delta^{\mathrm{IV}} \in \mathcal{R}_{\mathrm{IV}}$. In all three pairs, the addition agrees with $\max$ on $[0, 1 - \delta]^2$ and takes values in $[1 - \delta, 1]$ whenever $\max(x, y) \ge 1 - \delta$ (where $\max(x, y)$ also lies in $[1 - \delta, 1]$), so its distance to $\max$ is at most $\delta$; the multiplication satisfies $|M_\delta(x, y) - T(x, y)| \to 0$ uniformly as $\delta \to 0$ by uniform continuity of $T$ (and equals $\min(x, y)$ for $\max(x, y) \ge 1 - \delta$, where for $x \le y$ with $y \in [1 - \delta, 1]$ one has $|\min(x, y) - T(x, y)| = |T(x, 1) - T(x, y)| \to 0$ uniformly by uniform continuity of $T$). Hence $p_\delta^{\mathrm{II}}, p_\delta^{\mathrm{III}}, p_\delta^{\mathrm{IV}} \to (\max, T)$ as $\delta \to 0$, proving $\mathcal{R}_{\mathrm{I}} \subseteq \overline{\mathcal{R}_{\mathrm{II}}}$, $\mathcal{R}_{\mathrm{I}} \subseteq \overline{\mathcal{R}_{\mathrm{III}}}$, and $\mathcal{R}_{\mathrm{I}} \subseteq \overline{\mathcal{R}_{\mathrm{IV}}}$.
+
+To complete $\overline{\mathcal{R}_{\mathrm{IV}}} = \mathcal{S}_{0, 1}([0, 1])$, note that for any $p \in \mathcal{R}_{\mathrm{II}}$ with datum $(z, 1, \theta, M)$ ($0 < z < 1$) and $\delta \in (0, 1 - z)$, replacing $e = 1$ by $e_\delta = 1 - \delta \in (z, 1)$ produces $p_\delta \in \mathcal{R}_{\mathrm{IV}}$ with identical multiplication and $d(+_\delta, +) = \sup_{x, y \ge z} |\min(1 - \delta, x, y) - \min(x, y)| = \delta \to 0$, so $\mathcal{R}_{\mathrm{II}} \subseteq \overline{\mathcal{R}_{\mathrm{IV}}}$; and for any $p \in \mathcal{R}_{\mathrm{III}}$ with datum $(z, z, \theta, M)$ ($0 < z < 1$) and $\delta \in (0, 1 - z)$, replacing $e = z$ by $e_\delta = z + \delta \in (z, 1)$ produces $p_\delta \in \mathcal{R}_{\mathrm{IV}}$ with identical multiplication and $d(+_\delta, +) = \sup_{x, y \ge z} |\min(z + \delta, x, y) - z| = \delta \to 0$, so $\mathcal{R}_{\mathrm{III}} \subseteq \overline{\mathcal{R}_{\mathrm{IV}}}$.
+
+(3) Let $p = (+, \cdot) \in \mathcal{S}_{0, 1}([0, 1])$ have datum $(z, e, \theta, M)$ and let $\varepsilon \in (0, 1/2)$. If $z = 1$, then $p = (\max, T) \in \mathcal{R}_{\mathrm{I}}$, and choosing $\varphi \in \mathrm{Homeo}([0, 1])$ fixing $0, 1$ with $d(\varphi_\ast T, \min) \le \varepsilon$ gives $(\varphi_\ast \max, \varphi_\ast T) = (\max, \varphi_\ast T) \in \mathrm{Orb}(p)$ within $\varepsilon$ of $(\max, \min)$. If $0 < z < 1$, since $M$ is a continuous $t$-norm on $[0, z]$, the reflection of Theorem~6.2(2) provides a strictly increasing homeomorphism $\psi : [0, z] \to [0, 1 - \varepsilon]$ such that $\psi_\ast M$ lies within $\varepsilon$ of $\min$ on $[0, 1 - \varepsilon]^2$; extend $\psi$ affinely from $[z, 1]$ onto $[1 - \varepsilon, 1]$ to obtain $\varphi \in \mathrm{Homeo}([0, 1])$ fixing $0$ and $1$. The conjugate $(\varphi_\ast +, \varphi_\ast \cdot) \in \mathrm{Orb}(p)$ has threshold $z' = \varphi(z) = 1 - \varepsilon$, so $\varphi_\ast +$ equals $\max$ on $[0, 1 - \varepsilon]^2$ and takes values in $[1 - \varepsilon, 1]$ when $\max(x, y) \ge 1 - \varepsilon$ (giving $d(\varphi_\ast +, \max) \le \varepsilon$), while $\varphi_\ast \cdot$ equals $\psi_\ast M$ on $[0, 1 - \varepsilon]^2$ and $\min$ when $\max(x, y) \ge 1 - \varepsilon$ (giving $d(\varphi_\ast \cdot, \min) \le \varepsilon$). Thus $(\max, \min) \in \overline{\mathrm{Orb}(p)}$. Since $\mathrm{Orb}(\max, \min) = \{(\max, \min)\}$ is closed, $\mathrm{Orb}(p)$ is closed if and only if $p = (\max, \min)$.
+\end{proof}
+
+
+\section{Non-Absorbing Topological Bi-Monoid Semirings}
+
+Finally we investigate what changes when the multiplicative absorption axiom $0_S \cdot x = x \cdot 0_S = 0_S$ is omitted in Campion's question (Q3) \cite{Cam22}. Once $0_S$ is no longer required to absorb multiplicatively, the coincident-endpoint choices $(0_S, 1_S) = (a, a)$ and $(b, b)$ become realizable (including the tropical semiring $(\max, +_{\mathrm{std}})$ on $[0, 1]$, corresponding to $([0, \infty], \max, +)$), and automatic commutativity of multiplication breaks down in \emph{every one} of the four endpoint sectors.
+
+
+\begin{namedstmt}[{Four sectors, non-commutative witnesses, and contractibility of coincident sectors}]{Theorem 7.1}
+Let $a < b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The tropical pair $(\max, +_{\mathrm{std}})$ belongs to $\mathcal{B}_{0, 0}([0, 1])$. On $[a, b]$, $\mathcal{B}([a, b])$ is closed in $\mathcal{O}([a, b])^2$ and decomposes into four pairwise disjoint closed non-empty sectors,
+\[
+\mathcal{B}([a, b]) = \mathcal{B}_{a, a}([a, b]) \sqcup \mathcal{B}_{a, b}([a, b]) \sqcup \mathcal{B}_{b, a}([a, b]) \sqcup \mathcal{B}_{b, b}([a, b]).
+\]
+\item Each of the four sectors $\mathcal{B}_{a, a}$, $\mathcal{B}_{a, b}$, $\mathcal{B}_{b, a}$, $\mathcal{B}_{b, b}$ contains an explicit pair $(\oplus, \otimes)$ whose multiplication $\otimes$ is non-commutative.
+\item For every $(\oplus, \otimes) \in \mathcal{B}_{a, a}([a, b])$ (and every $(\oplus, \otimes) \in \mathcal{B}_{b, b}([a, b])$), addition is automatically idempotent ($x \oplus x = x$ for all $x \in [a, b]$) and satisfies the absorption laws $x \oplus (x \otimes y) = x \otimes y = (x \otimes y) \oplus y$. Furthermore, $\mathcal{B}_{a, a}([a, b])$ and $\mathcal{B}_{b, b}([a, b])$ admit $1$-Lipschitz strong deformation retractions onto $\{(\max, \max)\}$ and $\{(\min, \min)\}$, respectively.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+(1) Since $+_{\mathrm{std}} \in \mathcal{I}$ is commutative and bi-monotone (Theorem~3.3), it distributes on both sides over $\max$, so $(\max, +_{\mathrm{std}}) \in \mathcal{B}_{0, 0}([0, 1])$. For any $(\oplus, \otimes) \in \mathcal{B}([a, b])$ with constants $(0_S, 1_S)$, Theorem~2.1 gives unique $0_S \in \{a, b\}$ and unique $1_S \in \{a, b\}$, yielding the four-sector disjoint decomposition, and each sector (hence their finite union $\mathcal{B}([a, b])$) is closed by Section~5.1.
+
+(2) By affine conjugation $\alpha_{a, b}$ and reflection conjugation $\rho$ (which swaps $\mathcal{B}_{0, 1}$ with $\mathcal{B}_{1, 0}$ and $\mathcal{B}_{0, 0}$ with $\mathcal{B}_{1, 1}$ while preserving non-commutativity), it suffices to construct non-commutative witnesses in $\mathcal{B}_{0, 1}([0, 1])$ and $\mathcal{B}_{0, 0}([0, 1])$.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Non-commutative witness in $\mathcal{B}_{0, 1}([0, 1])$.} Let $\oplus_1$ be the Regime II addition on $[0, 1]$ with $z = 2/3$, $e = 1$, and antitone bridge $\theta_1(u) = \max(2/3, 1 - u)$ for $u \in [0, 2/3]$ (so $\theta_1(0) = 1$, $\theta_1(u) = 2/3$ for $u \in [1/3, 2/3]$, and $(\oplus_1, 0)$ is a commutative idempotent monoid by Theorem~4.2(1)). Set $c(x) = \min(x, 1/3, 1 - x)$ and define
+\[
+x \otimes_1 y = \max\bigl(c(x),\, \min(x, y)\bigr).
+\]
+
+Clearly $\otimes_1 \in \mathcal{O}([0, 1])$, $c(x) \in [0, \min(x, 1/3)]$, $c(1) = 0$ gives $1 \otimes_1 y = y$, and $x \otimes_1 1 = \max(c(x), x) = x$, so $1$ is a two-sided identity; yet $1/3 \otimes_1 0 = \max(1/3, 0) = 1/3 \neq 0 = 0 \otimes_1 1/3$, so $\otimes_1$ is non-commutative (with $0$ left-absorbing and not right-absorbing). Viewing $x \otimes_1 y = \mathrm{clamp}_{[c(x), x]}(y)$, we verify associativity $(x \otimes_1 y) \otimes_1 w = x \otimes_1 (y \otimes_1 w)$ by splitting on $x$: if $x \le 1/3$, then $[c(x), x] = \{x\}$ and both sides equal $x$; if $1/3 \le x \le 2/3$, then $c(x) = 1/3$, so $t = \mathrm{clamp}_{[1/3, x]}(y) \in [1/3, 2/3]$ has $c(t) = 1/3$ and $\mathrm{clamp}_{[1/3, t]}(w) = \max(1/3, \min(x, y, w)) = \mathrm{clamp}_{[1/3, x]}(\mathrm{clamp}_{[c(y), y]}(w))$ (since $c(y) \le 1/3$ for all $y$); if $x > 2/3$, then $c(x) = 1 - x < 1/3$, and (i) for $y \le 1 - x$, $t = 1 - x \le 1/3$ and $y \otimes_1 w \le y \le 1 - x$ make both sides $1 - x$, (ii) for $1 - x < y \le x$, $t = y$ and $y \otimes_1 w \in [c(y), y] \subseteq [1 - x, x]$ (as $y > 1 - x$, $1/3 > 1 - x$, and $1 - y \ge 1 - x$ yield $c(y) \ge 1 - x$) make both sides $y \otimes_1 w$, and (iii) for $y > x > 2/3$, $t = x$ and $[1 - x, x] \subseteq [1 - y, y]$ make both sides $\mathrm{clamp}_{[1 - x, x]}(w)$. Hence $\otimes_1$ is associative.
+
+For left distributivity $x \otimes_1 (y \oplus_1 w) = (x \otimes_1 y) \oplus_1 (x \otimes_1 w)$, note that $u \mapsto \mathrm{clamp}_{[c(x), x]}(u)$ preserves $\max$ and $\min$: if $x \le 2/3$, both $x \otimes_1 y$ and $x \otimes_1 w$ lie in $[c(x), x] \subseteq [0, 2/3]$ so the right-hand side is $\max(x \otimes_1 y, x \otimes_1 w)$, which agrees with $\mathrm{clamp}_{[c(x), x]}(y \oplus_1 w)$ because for $y, w \le 2/3$ one clamps $\max(y, w)$, while if $\max(y, w) \ge 2/3$ then $y \oplus_1 w \ge 2/3 \ge x$ and $\max(x \otimes_1 y, x \otimes_1 w) = x$; if $x > 2/3$, then $c(x) = 1 - x < 1/3$, which obeys the exact compatibility $\theta_1(\max(1 - x, u)) = \min(x, \theta_1(u))$ for all $u \in [0, 2/3]$ (since $\theta_1(u) = \max(2/3, 1 - u)$ and $\max(2/3, \min(x, 1 - u)) = \min(x, \max(2/3, 1 - u))$ as $x > 2/3$), so clamping into $[1 - x, x]$ commutes with $\oplus_1$ in all four zone pairs of $(y, w)$. For right distributivity $(x \oplus_1 y) \otimes_1 w = (x \otimes_1 w) \oplus_1 (y \otimes_1 w)$, by commutativity of $\oplus_1$ assume $x \le y$: if $x, y \le 2/3$, then $c(\max(x, y)) = \max(c(x), c(y))$ (as $c(u) = \min(u, 1/3)$ is non-decreasing on $[0, 2/3]$), so clamping $w$ into $[c(y), y]$ equals $\max(\mathrm{clamp}_{[c(x), x]}(w), \mathrm{clamp}_{[c(y), y]}(w))$; if $x, y \ge 2/3$, then $x \oplus_1 y = x$ and $c(x) = 1 - x \ge 1 - y = c(y)$ gives $[c(x), x] \subseteq [c(y), y]$ and $\min(x \otimes_1 w, y \otimes_1 w) = x \otimes_1 w$ when both are $\ge 2/3$, while if $y \otimes_1 w \le 2/3$ then $w \le 2/3$ gives $x \otimes_1 w = \max(1 - x, w)$ and $y \otimes_1 w = \max(1 - y, w)$, with $\max(x \otimes_1 w, y \otimes_1 w) = \max(1 - x, w) = x \otimes_1 w$, and if $x \otimes_1 w \le 2/3 < y \otimes_1 w$ then $w > 2/3$ forces $x \otimes_1 w = x \ge 2/3$, impossible; finally, if $x \le 2/3 \le y$, then $s = x \oplus_1 y = \min(y, \max(2/3, 1 - x)) \in [2/3, 1]$ has $c(s) = 1 - s = \max(1 - y, \min(1/3, x))$, and checking $w \le 2/3$ and $w > 2/3$ yields $(s \otimes_1 w) = (x \otimes_1 w) \oplus_1 (y \otimes_1 w)$ in both cases (for $w \le 2/3$, $x \otimes_1 w = \max(\min(x, 1/3), \min(x, w)) \le 2/3$ and $y \otimes_1 w = \max(1 - y, w) \le 2/3$, whose maximum is $\max(1 - y, \min(x, 1/3), w) = \max(1 - s, w) = s \otimes_1 w$; for $w > 2/3$, $x \otimes_1 w = x \le 2/3$ and $y \otimes_1 w = \min(y, w) > 2/3$, whose $\oplus_1$-sum is $\min(y, w, \max(2/3, 1 - x)) = \min(s, w) = s \otimes_1 w$). Thus $(\oplus_1, \otimes_1) \in \mathcal{B}_{0, 1}([0, 1])$.
+\item \emph{Non-commutative witness in $\mathcal{B}_{0, 0}([0, 1])$.} Let $\oplus_0$ be the Regime II addition on $[0, 1]$ with $z = 2/3$, $e = 1$, and antitone bridge $\theta_0(u) = \min(1, 4/3 - u)$ for $u \in [0, 2/3]$ (so $\theta_0(u) = 1$ on $[0, 1/3]$ and $\theta_0(2/3) = 2/3$), and define $\otimes_0 \in \mathcal{O}([0, 1])$ using $\theta_1(u) = \max(2/3, 1 - u)$ for the left-lower cross bridge and $\theta_0(v) = \min(1, 4/3 - v)$ for the right-lower cross bridge, with collapsed upper ceiling $2/3$:
+\[
+x \otimes_0 y = \begin{cases} \max(x, y), & x, y \le 2/3, \\ \min(y, \theta_1(x)), & x \le 2/3 \le y, \\ \min(x, \theta_0(y)), & y \le 2/3 \le x, \\ 2/3, & x, y \ge 2/3. \end{cases}
+\]
+
+All branches agree with $2/3$ along $x = 2/3$ and $y = 2/3$ (as $\theta_1(2/3) = \theta_0(2/3) = 2/3$), $0$ is a two-sided identity (since $\theta_1(0) = \theta_0(0) = 1$), and $1/3 \otimes_0 1 = \theta_1(1/3) = 2/3 \neq 1 = \theta_0(1/3) = 1 \otimes_0 1/3$, so $\otimes_0$ is non-commutative. Associativity of $\otimes_0$ holds on all eight zone triples of $(x, y, w)$ relative to $2/3$ because $\theta_1(\max(a, b)) = \min(\theta_1(a), \theta_1(b))$, $\theta_0(\max(a, b)) = \min(\theta_0(a), \theta_0(b))$, and whenever at least two of $x, y, w$ lie in $[2/3, 1]$ both $(x \otimes_0 y) \otimes_0 w$ and $x \otimes_0 (y \otimes_0 w)$ equal $2/3$, leaving only $x \le 2/3 \le y$ with $w \le 2/3$, where $(x \otimes_0 y) \otimes_0 w = \min(y, \theta_1(x), \theta_0(w)) = x \otimes_0 (y \otimes_0 w)$. Two-sided distributivity over $\oplus_0$ follows because both $\theta_1$ and $\theta_0$ are antitone (converting $\max$ on $[0, 2/3]$ into $\min$ on $[2/3, 1]$), $\min$ distributes over $\min$ on $[2/3, 1]$, and across the sole mixed cross-zone inequality one has $\theta_1(x) \le \theta_0(x)$ for all $x \in [0, 2/3]$ (as $1 - x < 4/3 - x$ and $2/3 \le \theta_0(x)$): for $x \le 2/3$ and $y \le 2/3 \le w$, $x \otimes_0 (y \oplus_0 w) = \min(w, \theta_0(y), \theta_1(x))$ while $(x \otimes_0 y) \oplus_0 (x \otimes_0 w) = \max(x, y) \oplus_0 \min(w, \theta_1(x)) = \min(w, \theta_1(x), \theta_0(x), \theta_0(y)) = \min(w, \theta_1(x), \theta_0(y))$ since $\theta_1(x) \le \theta_0(x)$; and for $x \ge 2/3$ and $y \le 2/3 \le w$, $x \otimes_0 (y \oplus_0 w) = 2/3$ while $(x \otimes_0 y) \oplus_0 (x \otimes_0 w) = \min(x, \theta_0(y)) \oplus_0 2/3 = 2/3$. Right distributivity holds by the identical computation (using $\theta_0(w) \ge \theta_1(w)$ and $\min(\theta_0(w), \theta_0(w)) = \theta_0(w)$). Thus $(\oplus_0, \otimes_0) \in \mathcal{B}_{0, 0}([0, 1])$.
+\end{itemize}
+
+(3) Let $(\oplus, \otimes) \in \mathcal{B}_{u, u}([a, b])$ with coincident additive and multiplicative identity $u \in \{a, b\}$. From $u \oplus u = u$ and left distributivity we obtain, for every $x \in [a, b]$,
+\[
+x \oplus x = (x \otimes u) \oplus (x \otimes u) = x \otimes (u \oplus u) = x \otimes u = x,
+\]
+
+and for all $x, y \in [a, b]$,
+\[
+x \oplus (x \otimes y) = x \otimes (u \oplus y) = x \otimes y, \qquad (x \otimes y) \oplus y = (x \oplus u) \otimes y = x \otimes y.
+\]
+
+Finally, on $\mathcal{B}_{0, 0}([0, 1])$ define $H_{\mathrm{bi}}((\oplus, \otimes), s) = (H_{\mathrm{mon}}(\oplus, s), H_{\mathrm{mon}}(\otimes, s))$ using the upper-interval rescaling $H_{\mathrm{mon}}$ of Theorem~5.1 (and transport to $\mathcal{B}_{a, a}([a, b])$ and $\mathcal{B}_{b, b}([a, b])$ via $\alpha_{a, b}$ and $\rho_{a, b}$). By Theorem~5.1, $H_{\mathrm{bi}}$ is jointly continuous on $\mathcal{B}_{0, 0}([0, 1]) \times [0, 1]$, $1$-Lipschitz in the product max metric, connects $(\max, \max)$ at $s = 0$ to $(\oplus, \otimes)$ at $s = 1$, fixes $(\max, \max)$, and preserves the commutative monoid laws of $\oplus$ and the monoid laws of $\otimes$. To check left distributivity $x \otimes_s (y \oplus_s w) = (x \otimes_s y) \oplus_s (x \otimes_s w)$ for $s \in (0, 1]$, recall $\tau(t) = (t - (1 - s))/s$ on $[1 - s, 1]$: if $x \le 1 - s$, then $x \otimes_s t = \max(x, t)$ for all $t$, giving $\max(x, y \oplus_s w) = \max(x, y) \oplus_s \max(x, w)$ in all four positions of $y, w$ relative to $1 - s$; if $x > 1 - s$ and $y, w \le 1 - s$, then $y \oplus_s w \le 1 - s < x$, so both sides equal $x = x \oplus_s x$ (using idempotency $x \oplus x = x$); if $x > 1 - s$ and $y \le 1 - s < w$, then $y \oplus_s w = w$ and $x \otimes_s y = x$, so the right-hand side is $x \oplus_s (x \otimes_s w) = \tau^{-1}(\tau(x) \oplus (\tau(x) \otimes \tau(w))) = \tau^{-1}(\tau(x) \otimes \tau(w)) = x \otimes_s w$ by the left absorption law (and symmetrically for $w \le 1 - s < y$); and if $x, y, w > 1 - s$, all terms stay in $[1 - s, 1]$ and left distributivity reduces to that of $(\oplus, \otimes)$. Right distributivity is completely symmetric, using $(x \otimes w) \oplus w = x \otimes w$. Hence $H_{\mathrm{bi}}$ preserves $\mathcal{B}_{0, 0}([0, 1])$.
+\end{proof}
+
+
+\section{Formal Verification}
+
+Every definition, explicit witness, distance formula, strong deformation retraction, embedding, orbit-closure identity, and classification theorem in Sections~2 through 7 has been formalized and machine-checked in the Lean theorem prover using the Mathlib library inside the self-contained module \texttt{Mathoverflow426602.lean} (namespace \texttt{Mathoverflow426602}). The formalization imports only two library modules (\texttt{Mathlib.Analysis.SpecialFunctions.Pow.Real} and \texttt{Mathlib.Topology.ContinuousMap.Compact}), introduces zero custom axioms and zero unproved assertions, and depends solely on the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Topological spaces of binary operations are modeled directly via \texttt{IntervalOp} as continuous-map spaces $C([a, b] \times [a, b], [a, b])$ with Mathlib's native compact-open uniform metric, topological semirings are defined without assuming multiplicative commutativity, and all homotopies and embeddings are constructed explicitly without quoting external compact-semigroup literature. Table~4 gives the correspondence between the mathematical results of this paper and the public declarations in \texttt{Mathoverflow426602.lean}.
+
+
+\begin{table}[htbp]
+\centering
+\caption{Paper-to-Lean correspondence for \texttt{Mathoverflow426602.lean}.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Paper item & Public declaration in \texttt{Mathoverflow426602} & Source line \\
+\midrule
+Operation and monoid spaces & \texttt{IntervalOp}, \texttt{IsIntervalMonoid}, \texttt{TopMonoidSpace}, \texttt{ISemigroupSpace} & \texttt{Mathoverflow426602.lean\allowbreak\#L8138} \\
+Ordinal-sum and signed models & \texttt{IsOrdinalSumDecomposition}, \texttt{IsSignedTNormModel} & \texttt{Mathoverflow426602.lean\allowbreak\#L8271} \\
+Semiring and three-zone data & \texttt{IsTopSemiring}, \texttt{ThreeZoneDatum}, \texttt{RealizesThreeZone} & \texttt{Mathoverflow426602.lean\allowbreak\#L8311} \\
+Regimes, retractions, orbits & \texttt{SemiringRegimeI}--\texttt{SemiringRegimeIV}, \texttt{HasNonexpansiveSDR}, \texttt{IsCampionPowerAdd} & \texttt{Mathoverflow426602.lean\allowbreak\#L8386} \\
+Theorem~2.1, Propositions~2.2--2.3 & \texttt{unit\_\allowbreak{}peripherality\_\allowbreak{}and\_\allowbreak{}ennreal\_\allowbreak{}obstructions} & \texttt{Mathoverflow426602.lean\allowbreak\#L8583} \\
+Theorem~3.3 & \texttt{isemigroup\_\allowbreak{}ordinal\_\allowbreak{}sum\_\allowbreak{}classification} & \texttt{Mathoverflow426602.lean\allowbreak\#L8630} \\
+Theorem~3.4 & \texttt{isemigroup\_\allowbreak{}conjugacy\_\allowbreak{}and\_\allowbreak{}continuum\_\allowbreak{}classes} & \texttt{Mathoverflow426602.lean\allowbreak\#L8695} \\
+Theorem~3.5 & \texttt{commutative\_\allowbreak{}monoid\_\allowbreak{}extension\_\allowbreak{}and\_\allowbreak{}noncommutative\_\allowbreak{}witness} & \texttt{Mathoverflow426602.lean\allowbreak\#L8764} \\
+Theorem~5.1, Proposition~5.3 & \texttt{topological\_\allowbreak{}monoid\_\allowbreak{}moduli\_\allowbreak{}homotopy\_\allowbreak{}type} & \texttt{Mathoverflow426602.lean\allowbreak\#L8834} \\
+Theorem~4.1 & \texttt{topological\_\allowbreak{}semiring\_\allowbreak{}antipodal\_\allowbreak{}and\_\allowbreak{}automatic\_\allowbreak{}commutativity} & \texttt{Mathoverflow426602.lean\allowbreak\#L8973} \\
+Theorem~4.2 & \texttt{topological\_\allowbreak{}semiring\_\allowbreak{}three\_\allowbreak{}zone\_\allowbreak{}classification} & \texttt{Mathoverflow426602.lean\allowbreak\#L8999} \\
+Theorem~4.3 & \texttt{topological\_\allowbreak{}semiring\_\allowbreak{}four\_\allowbreak{}regimes\_\allowbreak{}and\_\allowbreak{}isomorphism} & \texttt{Mathoverflow426602.lean\allowbreak\#L9103} \\
+Theorem~5.2, Proposition~5.3 & \texttt{topological\_\allowbreak{}semiring\_\allowbreak{}moduli\_\allowbreak{}homotopy\_\allowbreak{}type} & \texttt{Mathoverflow426602.lean\allowbreak\#L9232} \\
+Proposition~6.1, Theorem~6.2 & \texttt{campion\_\allowbreak{}power\_\allowbreak{}addition\_\allowbreak{}exact\_\allowbreak{}distance\_\allowbreak{}and\_\allowbreak{}orbit\_\allowbreak{}closures} & \texttt{Mathoverflow426602.lean\allowbreak\#L9400} \\
+Theorem~6.3 & \texttt{semiring\_\allowbreak{}four\_\allowbreak{}regime\_\allowbreak{}diamond\_\allowbreak{}stratification} & \texttt{Mathoverflow426602.lean\allowbreak\#L9454} \\
+Theorem~7.1 & \texttt{nonabsorbing\_\allowbreak{}bimonoid\_\allowbreak{}semiring\_\allowbreak{}four\_\allowbreak{}sectors} & \texttt{Mathoverflow426602.lean\allowbreak\#L9496} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{16}
+
+\bibitem{Acz48}
+J.~Acz\'el, \emph{Sur les op\'erations d\'efinies pour nombres r\'eels}, Bull. Soc. Math. France \textbf{76} (1948), 59--64, \url{https://doi.org/10.24033/bsmf.1396}.
+
+\bibitem{Cam22}
+Tim Campion, \emph{What are all of the topological (commutative) monoid structures on a closed interval?}, MathOverflow question 426602, asked July 14, 2022, edited July 15, 2022, \url{https://mathoverflow.net/questions/426602}.
+
+\bibitem{Cli58}
+A.~H. Clifford, \emph{Connected ordered topological semigroups with idempotent endpoints}, Trans. Amer. Math. Soc. \textbf{88} (1958), no.~1, 80--98, \url{https://doi.org/10.1090/S0002-9947-1958-0095221-4}.
+
+\bibitem{CW58}
+H.~Cohen and L.~I. Wade, \emph{Clans with zero on an interval}, Trans. Amer. Math. Soc. \textbf{88} (1958), no.~2, 523--535, \url{https://doi.org/10.1090/S0002-9947-1958-0095222-6}.
+
+\bibitem{Fau55}
+W.~M. Faucett, \emph{Compact semigroups irreducibly connected between two idempotents}, Proc. Amer. Math. Soc. \textbf{6} (1955), no.~5, 741--747, \url{https://doi.org/10.1090/S0002-9939-1955-0071712-X}.
+
+\bibitem{HM66}
+K.~H. Hofmann and P.~S. Mostert, \emph{Elements of Compact Semigroups}, Charles E. Merrill Books, Columbus, Ohio, 1966.
+
+\bibitem{Jen02}
+S.~Jenei, \emph{A note on the ordinal sum theorem and its consequence for the construction of triangular norms}, Fuzzy Sets and Systems \textbf{126} (2002), no.~2, 199--205, \url{https://doi.org/10.1016/S0165-0114(01)00040-9}.
+
+\bibitem{Kar74}
+P.~H. Karvellas, \emph{A note on compact semirings which are multiplicative semilattices}, Pacific J. Math. \textbf{55} (1974), no.~1, 195--205, \url{https://doi.org/10.2140/pjm.1974.55.195}.
+
+\bibitem{KMP00}
+E.~P. Klement, R.~Mesiar, and E.~Pap, \emph{Triangular Norms}, Trends in Logic, vol.~8, Kluwer Academic Publishers, Dordrecht, 2000, \url{https://doi.org/10.1007/978-94-015-9540-7}.
+
+\bibitem{KNTT15}
+Y.~Kobayashi, Y.~Nakasuji, S.-E. Takahasi, and M.~Tsukada, \emph{Continuous semigroup structures on $\mathbb{R}$, cancellative semigroups and bands}, Semigroup Forum \textbf{90} (2015), no.~2, 518--531, \url{https://doi.org/10.1007/s00233-014-9624-x}.
+
+\bibitem{Lin65}
+C.-H. Ling, \emph{Representation of associative functions}, Publ. Math. Debrecen \textbf{12} (1965), no.~1--4, 189--212, \url{https://doi.org/10.5486/PMD.1965.12.1-4.19}.
+
+\bibitem{MS57}
+P.~S. Mostert and A.~L. Shields, \emph{On the structure of semigroups on a compact manifold with boundary}, Ann. of Math. (2) \textbf{65} (1957), no.~1, 117--143, \url{https://doi.org/10.2307/1969668}.
+
+\bibitem{Pea66}
+K.~R. Pearson, \emph{Interval semirings on $R_1$ with ordinary multiplication}, J. Austral. Math. Soc. \textbf{6} (1966), no.~3, 273--288, \url{https://doi.org/10.1017/S1446788700004274}.
+
+\bibitem{Pea68}
+K.~R. Pearson, \emph{Certain topological semirings in $R_1$}, J. Austral. Math. Soc. \textbf{8} (1968), no.~2, 171--182, \url{https://doi.org/10.1017/S1446788700005206}.
+
+\bibitem{Sel64}
+J.~Selden, \emph{A note on compact semirings}, Proc. Amer. Math. Soc. \textbf{15} (1964), no.~6, 882--886, \url{https://doi.org/10.1090/S0002-9939-1964-0167964-3}.
+
+\bibitem{Wal55}
+A.~D. Wallace, \emph{The structure of topological semigroups}, Bull. Amer. Math. Soc. \textbf{61} (1955), no.~2, 95--112, \url{https://doi.org/10.1090/S0002-9904-1955-09895-1}.
+
+\end{thebibliography}
+
+\end{document}

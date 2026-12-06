@@ -1,0 +1,311 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Topological Monoid and Semiring Structures on a Closed Interval (MathOverflow 426602)"
+  description: >-
+    Complete, self-contained Lean 4 classification, compact-open moduli homotopy
+    analysis, and orbit-closure geometry for MathOverflow question 426602 ("What
+    are all of the topological (commutative) monoid structures on a closed
+    interval?", posed by Tim Campion on July 14, 2022, edited July 15, 2022),
+    together with the companion AMS LaTeX paper in
+    paper/mathoverflow_426602.tex. On any non-degenerate compact interval [a, b]
+    we prove unconditional endpoint peripherality of monoid units, establish the
+    ordinal-sum classification and realization theorem for I-semigroups with
+    continuum many isomorphism classes, determine the unique absorbing element,
+    unit dichotomy, and signed t-norm involution classification for general
+    commutative interval monoids (alongside non-involution and non-commutative
+    witnesses), prove antipodal constants, automatic multiplicative
+    commutativity, and a necessary and sufficient three-zone classification
+    (z, e, theta, lowerMul) partitioning normalized topological semirings into
+    four non-empty regimes (two idempotent and two non-idempotent), prove that
+    the unquotiented monoid and semiring moduli spaces are closed, embed the
+    Hilbert cube, and have the homotopy type of the two-point discrete space via
+    explicit 1-Lipschitz strong deformation retractions on each endpoint
+    component, compute the exact distance (2^(sigma/2) - 1)/(2^(sigma/2) + 1) of
+    power-deformed addition from max, determine dense orbit closures and the
+    four-regime diamond closure stratification, and establish the four-sector
+    decomposition, universal failure of automatic multiplicative commutativity,
+    and coincident-sector contractibility for non-absorbing topological
+    bi-monoid semirings.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.GR", "math.RA", "math.GN"]
+  msc2020: ["22A15", "16Y60", "20M14", "54H13", "55P15"]
+
+sources:
+  - title: "Topological Monoid and Semiring Structures on a Closed Interval"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_426602.tex"
+    relationship: "other"
+    note: "Complete, self-contained resolution of questions (Q1)-(Q4) of MathOverflow 426602 and their non-commutative extensions, combining elementary self-contained proofs of I-semigroup ordinal-sum structure and signed t-norm involution classification with automatic multiplicative commutativity and the necessary and sufficient three-zone (z, e, theta, lowerMul) classification across four regimes of topological interval semirings, 1-Lipschitz strong deformation retractions showing S^0 homotopy type and Hilbert-cube embeddings for both monoid and semiring compact-open moduli spaces, exact uniform distance of power-deformed addition from max, global orbit-closure densities and the four-regime diamond stratification, and four-sector analysis of non-absorbing bi-monoid semirings; all 12 main theorems are proved completely in Mathoverflow426602.lean."
+  - title: "What are all of the topological (commutative) monoid structures on a closed interval?"
+    authors:
+      - "Tim Campion"
+    type: "web"
+    location: "https://mathoverflow.net/questions/426602"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on July 14, 2022 (edited July 15, 2022), asking for the classification and compact-open moduli homotopy types of topological (commutative) monoid and semiring structures on a closed real interval, together with orbit degenerations and the non-absorbing bi-monoid variant."
+  - title: "Sur les operations definies pour nombres reels"
+    authors:
+      - "J. Aczel"
+    type: "paper"
+    location: "https://doi.org/10.24033/bsmf.1396"
+    relationship: "background"
+  - title: "Connected ordered topological semigroups with idempotent endpoints"
+    authors:
+      - "A. H. Clifford"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9947-1958-0095221-4"
+    relationship: "background"
+  - title: "Clans with zero on an interval"
+    authors:
+      - "H. Cohen"
+      - "L. I. Wade"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9947-1958-0095222-6"
+    relationship: "background"
+  - title: "Compact semigroups irreducibly connected between two idempotents"
+    authors:
+      - "W. M. Faucett"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9939-1955-0071712-X"
+    relationship: "background"
+  - title: "Elements of Compact Semigroups"
+    authors:
+      - "K. H. Hofmann"
+      - "P. S. Mostert"
+    type: "book"
+    location: "Charles E. Merrill Books, Columbus, Ohio, 1966"
+    relationship: "background"
+  - title: "A note on the ordinal sum theorem and its consequence for the construction of triangular norms"
+    authors:
+      - "S. Jenei"
+    type: "paper"
+    location: "https://doi.org/10.1016/S0165-0114(01)00040-9"
+    relationship: "background"
+  - title: "A note on compact semirings which are multiplicative semilattices"
+    authors:
+      - "P. H. Karvellas"
+    type: "paper"
+    location: "https://doi.org/10.2140/pjm.1974.55.195"
+    relationship: "background"
+  - title: "Triangular Norms"
+    authors:
+      - "E. P. Klement"
+      - "R. Mesiar"
+      - "E. Pap"
+    type: "book"
+    location: "https://doi.org/10.1007/978-94-015-9540-7"
+    relationship: "background"
+  - title: "Continuous semigroup structures on R, cancellative semigroups and bands"
+    authors:
+      - "Y. Kobayashi"
+      - "Y. Nakasuji"
+      - "S.-E. Takahasi"
+      - "M. Tsukada"
+    type: "paper"
+    location: "https://doi.org/10.1007/s00233-014-9624-x"
+    relationship: "background"
+  - title: "Representation of associative functions"
+    authors:
+      - "C.-H. Ling"
+    type: "paper"
+    location: "https://doi.org/10.5486/PMD.1965.12.1-4.19"
+    relationship: "background"
+  - title: "On the structure of semigroups on a compact manifold with boundary"
+    authors:
+      - "P. S. Mostert"
+      - "A. L. Shields"
+    type: "paper"
+    location: "https://doi.org/10.2307/1969668"
+    relationship: "background"
+  - title: "Interval semirings on R_1 with ordinary multiplication"
+    authors:
+      - "K. R. Pearson"
+    type: "paper"
+    location: "https://doi.org/10.1017/S1446788700004274"
+    relationship: "background"
+  - title: "Certain topological semirings in R_1"
+    authors:
+      - "K. R. Pearson"
+    type: "paper"
+    location: "https://doi.org/10.1017/S1446788700005206"
+    relationship: "background"
+  - title: "A note on compact semirings"
+    authors:
+      - "J. Selden"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9939-1964-0167964-3"
+    relationship: "background"
+  - title: "The structure of topological semigroups"
+    authors:
+      - "A. D. Wallace"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9904-1955-09895-1"
+    relationship: "background"
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  packages:
+    - name: "mathlib"
+      git: "https://github.com/leanprover-community/mathlib4.git"
+      rev: "v4.35.0-rc2"
+
+declarations:
+  definitions:
+    - "Mathoverflow426602.IntervalOp"
+    - "Mathoverflow426602.IsIntervalMonoid"
+    - "Mathoverflow426602.IsCommutativeOp"
+    - "Mathoverflow426602.IsAbsorbingElem"
+    - "Mathoverflow426602.conjugateOp"
+    - "Mathoverflow426602.unitZero"
+    - "Mathoverflow426602.unitOne"
+    - "Mathoverflow426602.TopMonoidWithUnit"
+    - "Mathoverflow426602.TopMonoidSpace"
+    - "Mathoverflow426602.TopCommMonoidWithUnit"
+    - "Mathoverflow426602.TopCommMonoidSpace"
+    - "Mathoverflow426602.ISemigroupSpace"
+    - "Mathoverflow426602.TNormSpace"
+    - "Mathoverflow426602.InvolutionCommMonoidSpace"
+    - "Mathoverflow426602.intervalMaxOp"
+    - "Mathoverflow426602.intervalMinOp"
+    - "Mathoverflow426602.standardAddOp"
+    - "Mathoverflow426602.nilpotentAddOp"
+    - "Mathoverflow426602.standardMulOp"
+    - "Mathoverflow426602.lukasiewiczMulOp"
+    - "Mathoverflow426602.idempotentSet"
+    - "Mathoverflow426602.IsComplementaryGap"
+    - "Mathoverflow426602.IsOrdinalSumDecomposition"
+    - "Mathoverflow426602.IsSignedTNormModel"
+    - "Mathoverflow426602.IsTopBiMonoidSemiring"
+    - "Mathoverflow426602.IsTopSemiring"
+    - "Mathoverflow426602.TopSemiringWithConsts"
+    - "Mathoverflow426602.TopSemiringSpace"
+    - "Mathoverflow426602.TopCommSemiringSpace"
+    - "Mathoverflow426602.TopBiMonoidSemiringWithConsts"
+    - "Mathoverflow426602.TopBiMonoidSemiringSpace"
+    - "Mathoverflow426602.ThreeZoneDatum"
+    - "Mathoverflow426602.RealizesThreeZone"
+    - "Mathoverflow426602.SemiringRegimeI"
+    - "Mathoverflow426602.SemiringRegimeII"
+    - "Mathoverflow426602.SemiringRegimeIII"
+    - "Mathoverflow426602.SemiringRegimeIV"
+    - "Mathoverflow426602.HasNonexpansiveSDR"
+    - "Mathoverflow426602.IsHomotopyEquivBool"
+    - "Mathoverflow426602.monoidIsoOrbit"
+    - "Mathoverflow426602.semiringIsoOrbit"
+    - "Mathoverflow426602.IsCampionPowerAdd"
+  main:
+    - "Mathoverflow426602.unit_peripherality_and_ennreal_obstructions"
+    - "Mathoverflow426602.isemigroup_ordinal_sum_classification"
+    - "Mathoverflow426602.isemigroup_conjugacy_and_continuum_classes"
+    - "Mathoverflow426602.commutative_monoid_extension_and_noncommutative_witness"
+    - "Mathoverflow426602.topological_monoid_moduli_homotopy_type"
+    - "Mathoverflow426602.topological_semiring_antipodal_and_automatic_commutativity"
+    - "Mathoverflow426602.topological_semiring_three_zone_classification"
+    - "Mathoverflow426602.topological_semiring_four_regimes_and_isomorphism"
+    - "Mathoverflow426602.topological_semiring_moduli_homotopy_type"
+    - "Mathoverflow426602.campion_power_addition_exact_distance_and_orbit_closures"
+    - "Mathoverflow426602.semiring_four_regime_diamond_stratification"
+    - "Mathoverflow426602.nonabsorbing_bimonoid_semiring_four_sectors"
+
+status:
+  completeness: "complete"
+  sorry_free: true
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 426602 (Tim Campion, July 14, 2022, edited July 15, 2022); formalized completely from compact-open continuous-map spaces on [a, b] and ENNReal, elementary endpoint peripherality, dyadic-root Archimedean dichotomy and ordinal-sum realization, signed t-norm involution classification, three-zone (z, e, theta, lowerMul) topological semiring classification across four regimes, 1-Lipschitz upper-interval rescaling strong deformation retractions and Hilbert-cube embeddings, exact power-addition uniform distance, orbit-closure densities, diamond regime stratification, and four-sector non-absorbing bi-monoid semiring analysis without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all 12 exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 426602, independent mathematical and exact rational/high-precision numerical verification of all explicit witnesses and distance tables, and programmatic alignment audit against paper/mathoverflow_426602.tex."
+
+alignment:
+  namespace: "Mathoverflow426602"
+  statements:
+    - source: "Theorem 1.1, Theorem 2.1, Proposition 2.2, and Proposition 2.3 (paper/mathoverflow_426602.tex); unconditional endpoint peripherality of monoid units, normalizing homeomorphisms, and multiplicative/group/ring obstructions"
+      lean: "Mathoverflow426602.unit_peripherality_and_ennreal_obstructions"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves for every a < b that any topological monoid unit on [a, b] is unique and lies in {a, b}, exhibits order-preserving homeomorphisms [a, b] ~= [0, 1] and ENNReal ~= [0, 1] via x/(1 + x), refutes continuous extension of (0, infinity) multiplication to ENNReal^2, and proves non-existence of topological group and topological ring structures on [a, b]."
+    - source: "Theorem 1.1(1) and Theorem 3.3 (paper/mathoverflow_426602.tex); I-semigroup automatic commutativity, bi-monotonicity, and ordinal-sum classification and realization"
+      lean: "Mathoverflow426602.isemigroup_ordinal_sum_classification"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves that every m in ISemigroupSpace is commutative, dominates max, is non-decreasing in each argument, and decomposes as an ordinal sum over idempotentSet m with strict (standardAddOp) and nilpotent (nilpotentAddOp) Archimedean gaps, and realizes every closed E subseteq [0, 1] containing 0, 1 with any Boolean gap labeling."
+    - source: "Theorem 1.1(1) and Theorem 3.4 (paper/mathoverflow_426602.tex); I-semigroup topological conjugacy criterion, canonical models, and continuum many isomorphism classes"
+      lean: "Mathoverflow426602.isemigroup_conjugacy_and_continuum_classes"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Characterizes topological conjugacy on ISemigroupSpace by strictly increasing homeomorphisms matching idempotent sets and gap nilpotency, establishes (ENNReal, +, 0) ~= ([0, 1], standardAddOp, 0), separates intervalMaxOp, standardAddOp, and nilpotentAddOp, and embeds (Nat -> Bool) injectively into isomorphism classes of ISemigroupSpace."
+    - source: "Theorem 1.1(2) and Theorem 3.5 (paper/mathoverflow_426602.tex); unique absorbing element, unit dichotomy, signed t-norm involution classification, and exotic commutative and non-commutative monoids"
+      lean: "Mathoverflow426602.commutative_monoid_extension_and_noncommutative_witness"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves that every commutative monoid on [0, 1] with unit 0 has a unique absorbing element z > 0 with I-semigroup core [0, z] and unit group {0} or {0, 1}, classifies InvolutionCommMonoidSpace by Z/2-signed continuous t-norms on [-1, 1] up to conjugacy, and constructs asymmetric and folded-min non-involution extensions plus a non-commutative monoid without absorbing element."
+    - source: "Theorem 1.3, Theorem 5.1, and Proposition 5.3 (paper/mathoverflow_426602.tex); homotopy type S^0, 1-Lipschitz strong deformation retractions, non-convexity, and Hilbert-cube embedding for monoid moduli spaces"
+      lean: "Mathoverflow426602.topological_monoid_moduli_homotopy_type"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves closedness, two-component clopen splitting, reflection isometry, 1-Lipschitz strong deformation retractions onto intervalMaxOp and intervalMinOp, and IsHomotopyEquivBool for TopMonoidSpace a b and TopCommMonoidSpace a b, preserves ISemigroupSpace and commutative bands, refutes convexity, and embeds [0, 1]^Nat into ISemigroupSpace with dist = sup_k |t_k - t'_k| / 2^(k+2)."
+    - source: "Theorem 1.2 and Theorem 4.1 (paper/mathoverflow_426602.tex); antipodal constants, automatic multiplicative commutativity, and ENNReal semiring obstructions"
+      lean: "Mathoverflow426602.topological_semiring_antipodal_and_automatic_commutativity"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves for every a < b that every topological semiring on [a, b] has antipodal constants (0_S, 1_S) in {(a, b), (b, a)} and automatically commutative multiplication (TopSemiringSpace a b = TopCommSemiringSpace a b), and rules out continuous extensions of power-addition and tropical-max semirings with standard multiplication to ENNReal."
+    - source: "Theorem 1.2 and Theorem 4.2 (paper/mathoverflow_426602.tex); necessary and sufficient three-zone classification and uniqueness of topological semirings on [0, 1]"
+      lean: "Mathoverflow426602.topological_semiring_three_zone_classification"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves that (add, mul) lies in TopSemiringWithConsts 0 1 unitZero unitOne iff it satisfies RealizesThreeZone D for a unique ThreeZoneDatum D = (z, e, theta, lowerMul), establishes x + x = min(e, x), duplication stabilization, and additive idempotency iff e = 1, and proves add = intervalMaxOp whenever mul lacks interior idempotents (in particular for standardMulOp and lukasiewiczMulOp)."
+    - source: "Theorem 1.2 and Theorem 4.3 (paper/mathoverflow_426602.tex); four-regime partition and topological isomorphism criterion for interval semirings"
+      lean: "Mathoverflow426602.topological_semiring_four_regimes_and_isomorphism"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Partitions TopSemiringWithConsts 0 1 unitZero unitOne into four pairwise disjoint non-empty regimes SemiringRegimeI through SemiringRegimeIV (with I cup II the additively idempotent locus) and characterizes topological semiring isomorphism by strictly increasing homeomorphisms intertwining (z, e, theta, lowerMul)."
+    - source: "Theorem 1.3, Theorem 5.2, and Proposition 5.3 (paper/mathoverflow_426602.tex); homotopy type S^0, 1-Lipschitz strong deformation retractions on components and strata, and Hilbert-cube embedding for semiring moduli spaces"
+      lean: "Mathoverflow426602.topological_semiring_moduli_homotopy_type"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves closedness, two-component clopen splitting, reflection isometry, 1-Lipschitz strong deformation retractions onto (intervalMaxOp, intervalMinOp) and (intervalMinOp, intervalMaxOp), and IsHomotopyEquivBool for TopSemiringSpace a b, preserves strata I, I cup II, I cup III, and mul = min, and embeds [0, 1]^Nat into SemiringRegimeI with dist = sup_k |t_k - t'_k| / 2^(k+2)."
+    - source: "Theorem 1.4, Proposition 6.1, and Theorem 6.2 (paper/mathoverflow_426602.tex); exact power-addition distance from max, absorbing-element continuity, and dense and closed orbits in ISemigroupSpace and InvolutionCommMonoidSpace"
+      lean: "Mathoverflow426602.campion_power_addition_exact_distance_and_orbit_closures"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Constructs the unique power-deformed addition P(sigma) in monoidIsoOrbit standardAddOp with exact uniform distance (2^(sigma/2) - 1)/(2^(sigma/2) + 1) to intervalMaxOp (tending to intervalMaxOp as sigma -> 0+), proves continuity of the absorbing-element map, global orbit densities and unique closed orbits in ISemigroupSpace and InvolutionCommMonoidSpace, and exact separation dist = 1 between them."
+    - source: "Theorem 1.5 and Theorem 6.3 (paper/mathoverflow_426602.tex); threshold continuity, four-regime diamond closure stratification, and unique closed semiring orbit"
+      lean: "Mathoverflow426602.semiring_four_regime_diamond_stratification"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves continuity of (z, e) on TopSemiringWithConsts 0 1 unitZero unitOne, exact closures closure(I) = I = closure(Orb(max, standardMulOp)) = closure(Orb(max, lukasiewiczMulOp)), closure(II) = I cup II, closure(III) = I cup III, and closure(IV) = full component with IV relatively open, and proves (intervalMaxOp, intervalMinOp) lies in every orbit closure and is the unique closed orbit."
+    - source: "Theorem 1.6 and Theorem 7.1 (paper/mathoverflow_426602.tex); four-sector decomposition, universal non-commutative witnesses, and coincident-sector 1-Lipschitz contractibility for non-absorbing bi-monoid semirings"
+      lean: "Mathoverflow426602.nonabsorbing_bimonoid_semiring_four_sectors"
+      module: "Mathoverflow426602"
+      status: "proved"
+      note: "Proves membership of (intervalMaxOp, standardAddOp) in the (0, 0) sector, closed four-sector decomposition of TopBiMonoidSemiringSpace a b, explicit non-commutative multiplication witnesses in all four endpoint sectors, and mandatory additive idempotency and 1-Lipschitz strong deformation retractions onto (intervalMaxOp, intervalMaxOp) and (intervalMinOp, intervalMinOp) on the (a, a) and (b, b) sectors."

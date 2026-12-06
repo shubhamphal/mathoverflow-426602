@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow426602.unit_peripherality_and_ennreal_obstructions",
+    "Mathoverflow426602.isemigroup_ordinal_sum_classification",
+    "Mathoverflow426602.isemigroup_conjugacy_and_continuum_classes",
+    "Mathoverflow426602.commutative_monoid_extension_and_noncommutative_witness",
+    "Mathoverflow426602.topological_monoid_moduli_homotopy_type",
+    "Mathoverflow426602.topological_semiring_antipodal_and_automatic_commutativity",
+    "Mathoverflow426602.topological_semiring_three_zone_classification",
+    "Mathoverflow426602.topological_semiring_four_regimes_and_isomorphism",
+    "Mathoverflow426602.topological_semiring_moduli_homotopy_type",
+    "Mathoverflow426602.campion_power_addition_exact_distance_and_orbit_closures",
+    "Mathoverflow426602.semiring_four_regime_diamond_stratification",
+    "Mathoverflow426602.nonabsorbing_bimonoid_semiring_four_sectors"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
